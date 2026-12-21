@@ -1,6 +1,6 @@
 # ZDB2.0 文档索引
 
-本目录随仓库发布的内容以编译与使用说明为主。母体 CoreLibrary 中另有一批 ZDB2 设计文档与知识库笔记（服务层 README / 协议规格 / 验收记录、`Z.ZDB2.md`、`Z.ZDB.ObjectData_LIB.md` 以及 22 篇块存储 / 线程引擎 / 备份仓 / 脚本 CLI / 并发边界 / 崩溃恢复笔记），它们大量使用 Markdown 表格书写，不符合本仓库“全部 Markdown 不使用表格”的排版规范，因此**不随本仓库转载**；需要查阅时请到母体 CoreLibrary（`X:\objectdata` 与 `X:\objectdata\KnowledgeBase`）或向维护者索取。
+本目录随仓库发布的内容以编译与使用说明为主。母体 CoreLibrary 中另有一批 ZDB2 设计文档与知识库笔记（服务层 README / 协议规格 / 验收记录、`Z.ZDB2.md`、`Z.ZDB.ObjectData_LIB.md` 以及 22 篇块存储 / 线程引擎 / 备份仓 / 脚本 CLI / 并发边界 / 崩溃恢复笔记），它们大量使用 Markdown 表格书写，不符合本仓库“全部 Markdown 不使用表格”的排版规范，因此**不随本仓库转载**；需要查阅时请到母体 CoreLibrary（`<core-lib>\objectdata` 与 `<core-lib>\objectdata\KnowledgeBase`）或向维护者索取。
 
 ## 本仓库已提供的文档
 
