@@ -1,0 +1,33 @@
+# ZDB2.0 — summary for language models
+
+Name: ZDB2.0 (Object Pascal relational database and block-storage suite)
+Author: 老张 / PassByYou888 <passbyyou888@outlook.com>
+License: GPL-3.0-or-later (root LICENSE); third-party notices in THIRD_PARTY_NOTICES.md and LICENSES/
+Hosting: Gitee https://gitee.com/passbyyou888/ZDB2.0 (rebuilt 2026-12-21 from CoreLibrary modern ZDB2); upstream legacy GitHub https://github.com/PassByYou888/ZDB2.0
+Compiler support verified: Delphi 37 (Win64) and Lazarus 4.8 / FPC 3.2.2 (Win64) — 46/46 demo projects built in Release.
+
+Key facts
+- src/ 54 files (52 pas + 2 inc): Z.ZDB2 (block storage engine), Z.ZDB + Z.ZDB.ObjectData_LIB (object/hierarchical storage), Z.ZDB2.Thread* (thread storage engines), Z.ZDB2.DataSet.* (DataSet, SQL, script language, transactions, backup, compaction), Z.ZDB2.Server.* (service layer: Types, Catalog, Auth, Data, Service, Host, Client), Z.ZDB2.Tier, Z.ZDB2.Tool.CLI, Z.ZDB2.ObjectDataManager, Z.MH_ZDB.
+- dep/ 101 files: Z foundation closure (Z.Core, Z.Cipher, Z.Compress, Z.Json, Z.MemoryStream, Z.UnicodeMixedLib, ...). Z.AES.pas and Z.Int128.pas are clean-room implementations with Delphi 37 patch.
+- components/ZDB2Components/: Delphi dpk/dproj and Lazarus lpk registering TZDB2DataSet.
+- demos/: 23 Delphi + 23 Lazarus demo projects (_1250.._1288), pmmake.pms; demos/screenshots/ 44 JPG captures.
+- docs/README.md: doc index, module map and verification record (upstream design docs / knowledge base not republished).
+- source-data/: ZDB2.0.code_cfg, ZDB2.0_ReplaceCode/, pascal-unit-rewriter/job.json (empty identity job; Z.* names kept).
+
+Capabilities
+- TB-scale block storage with block chains, space tables, thread-safe caches; object storage and tiered local database; relational DataSet with SQL, script language, transactions, backup manager, compaction; server layer with salted SHA-256 accounts, sessions, audit; Tier facade; CLI tools.
+
+Quick start
+- pmmake demos\pmmake.pms; pmmake --build-tree=demos\lazarus --jobs=8 --mode=Release; pmmake --build-tree=demos\delphi --jobs=8 --mode=Release
+- Add src and dep to unit search path; include directives are repository-relative.
+
+Verification
+- CodeBuilder: 7 rules, files selected 519, errors 0, directives bad 0, RESULT SUCCESS (idempotent).
+- pmmake: projects=46 dproj=23 lpi=23 failed=0 warnings=0.
+- Lazarus: tree=23 ok=23 failed=0; Delphi: tree=23 ok=23 failed=0. Windows x64 only; no unit tests or Linux/macOS builds.
+
+Limits
+- Windows x64 compile verified only; no unit test suite; component package zsources mirror not committed.
+- Cryptographic provenance/patent/export boundaries in THIRD_PARTY_NOTICES.md; no warranty.
+
+Keywords: pascal, delphi, fpc, free-pascal, lazarus, database, embedded-database, block-storage, object-storage, relational, sql, dataset, transaction, backup, server, zdb2, z-framework
