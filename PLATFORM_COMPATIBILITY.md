@@ -1,7 +1,7 @@
 # ZDB2.0 平台、编译器与兼容性统一规范
 
-> 适用项目：`ZDB2.0`（Gitee：`passbyyou888/ZDB2.0`）
-> 规范版本：Z 系 Gitee 开源项目《平台与编译器兼容性统一规范》v1.0（2026-12-21）
+> 适用项目：`ZDB2.0`（GitHub：`PassByYou888/ZDB2.0`）
+> 规范版本：Z 系 GitHub 开源项目《平台与编译器兼容性统一规范》v1.0（2026-12-21）
 > 整理基线：`main` 分支提交 `3eec8b0`（整理前 HEAD）；证据来自仓库 README、`docs/`、`THIRD_PARTY_NOTICES.md` 与本次文件扫描。
 
 ## 1. 规范摘要

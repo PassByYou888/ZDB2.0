@@ -313,4 +313,4 @@ ZDB2 演示 `_1288_POS_Pro` 在 lazarus 构建下的 `-shots` 实拍界面。
 
 ## 作者
 
-老张 (PassByYou888) — `passbyyou888@outlook.com`。仓库原址 GitHub `PassByYou888/ZDB2.0`；本重建版托管于 Gitee `passbyyou888/ZDB2.0`。
+老张 (PassByYou888) — `passbyyou888@outlook.com`。仓库原址 GitHub `PassByYou888/ZDB2.0`；本重建版托管于 GitHub `PassByYou888/ZDB2.0`。

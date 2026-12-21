@@ -313,4 +313,4 @@ Captured from the `-shots` run of ZDB2 demo `_1288_POS_Pro` (lazarus build).
 
 ## Author
 
-老张 (PassByYou888) — `passbyyou888@outlook.com`. Upstream GitHub: `PassByYou888/ZDB2.0`; this rebuilt repository is hosted at Gitee `passbyyou888/ZDB2.0`.
+老张 (PassByYou888) — `passbyyou888@outlook.com`. Upstream GitHub: `PassByYou888/ZDB2.0`; this rebuilt repository is hosted at GitHub `PassByYou888/ZDB2.0`.
