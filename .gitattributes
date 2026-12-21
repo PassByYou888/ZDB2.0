@@ -1,0 +1,8 @@
+* text=auto eol=crlf
+*.obj binary
+*.res binary
+*.dcr binary
+*.lrs binary
+*.png binary
+*.jpg binary
+*.bmp binary

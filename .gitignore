@@ -1,0 +1,15 @@
+*.ppu
+*.o
+*.exe
+*.dcu
+*.rsm
+*.log
+*.bak
+*.compiled
+__history/
+__recovery/
+demos/*/Temp/
+demos/delphi/Binary/
+demos/lazarus/Binary/
+Temp/
+lib/
