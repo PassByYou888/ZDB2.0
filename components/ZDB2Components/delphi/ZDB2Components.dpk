@@ -1,0 +1,31 @@
+package ZDB2Components;
+
+{ Design-time package for Delphi.
+
+  It contains one unit - the registration unit - and no component code: the
+  components themselves live in the ZDB2 runtime units, which any application
+  unit can use without this package. That keeps the package design-time only, so
+  it is never linked into a released executable.
+
+  Build: dcc32 ZDB2Components.dpk, with X:\ and X:\ObjectData on the unit search
+  path (see ZDB2Components.dproj). Produces ZDB2Components.bpl in the IDE, or
+  lib\ here for a command line build.
+
+  Install: Component > Install Packages > Add, pick ZDB2Components.bpl, or open
+  this .dpk in the IDE and press Install. TZDB2DataSet then appears on the
+  "ZDB2" page of the tool palette, with the icon from zdb2components.dcr. }
+
+{$ALIGN 8}
+{$ASSERTIONS ON}
+{$OVERFLOWCHECKS OFF}
+{$RANGECHECKS OFF}
+
+requires
+  rtl,
+  vcl,
+  designide;
+
+contains
+  Z.ZDB2.Components.Reg in '..\src\Z.ZDB2.Components.Reg.pas';
+
+end.

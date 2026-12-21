@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CONFIG>
+  <Package Version="5">
+    <PathDelim Value="\"/>
+    <Name Value="ZDB2Components"/>
+    <Type Value="RunAndDesignTime"/>
+    <AddToProjectUsesSection Value="True"/>
+    <Author Value="ZDB2"/>
+    <License Value="Same terms as the Z library it ships with."/>
+    <Description Value="TZDB2DataSet: a TDataSet over the ZDB2 storage engine. Installs on the &quot;ZDB2&quot; palette page."/>
+    <Version Major="1" Minor="0" Release="1" Build="0"/>
+    <Files Count="1">
+      <Item1>
+        <Filename Value="..\src\Z.ZDB2.Components.Reg.pas"/>
+        <HasRegisterProc Value="True"/>
+        <UnitName Value="Z.ZDB2.Components.Reg"/>
+      </Item1>
+    </Files>
+    <RequiredPkgs Count="2">
+      <Item1>
+        <PackageName Value="LCL"/>
+      </Item1>
+      <Item2>
+        <PackageName Value="IDEIntf"/>
+      </Item2>
+    </RequiredPkgs>
+    <UsageOptions>
+      <UnitPath Value="$(PkgOutDir)"/>
+    </UsageOptions>
+    <CompilerOptions>
+      <Version Value="11"/>
+      <Target>
+        <Filename Value="lib\ZDB2Components"/>
+      </Target>
+      <SearchPaths>
+        <IncludeFiles Value="..\src;..\zsources;..\zsources\objectdata"/>
+        <OtherUnitFiles Value="..\src;..\zsources;..\zsources\objectdata"/>
+        <UnitOutputDirectory Value="lib\$(TargetCPU)-$(TargetOS)"/>
+      </SearchPaths>
+      <Parsing>
+        <SyntaxOptions>
+          <SyntaxMode Value="Delphi"/>
+          <IncludeAssertionCode Value="True"/>
+        </SyntaxOptions>
+      </Parsing>
+      <CodeGeneration>
+        <Optimizations>
+          <OptimizationLevel Value="2"/>
+        </Optimizations>
+      </CodeGeneration>
+    </CompilerOptions>
+  </Package>
+</CONFIG>

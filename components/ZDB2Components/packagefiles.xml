@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CONFIG>
+  <UserPkgLinks Version="3" Count="1">
+    <Item1>
+      <Name Value="ZDB2Components"/>
+      <Version Major="1" Release="1"/>
+      <Filename Value="X:\ObjectData\ZDB2Components\lazarus\ZDB2Components.lpk"/>
+      <LastUsed Value="2026/12/06 12:10:08"/>
+    </Item1>
+  </UserPkgLinks>
+  <GlobalPkgLinks Version="3" Count="27">
+    <Item1>
+      <Name Value="buildintf"/>
+      <Version Major="1"/>
+      <LastUsed Value="2026/12/06 12:10:08"/>
+    </Item1>
+    <Item2>
+      <Name Value="cmdlinedebuggerbase"/>
+      <LastUsed Value="2026/12/06 12:10:08"/>
+    </Item2>
+    <Item3>
+      <Name Value="codetools"/>
+      <Version Major="1" Release="1"/>
+      <LastUsed Value="2026/12/06 12:10:08"/>
+    </Item3>
+    <Item4>
+      <Name Value="debuggerintf"/>
+      <Version Minor="1"/>
+      <LastUsed Value="2026/12/06 12:10:08"/>
+    </Item4>
+    <Item5>
+      <Name Value="fcl"/>
+      <Version Major="1" Release="1"/>
+      <LastUsed Value="2026/12/06 12:10:08"/>
+    </Item5>
+    <Item6>
+      <Name Value="fpdebug"/>
+      <Version Major="1"/>
+      <LastUsed Value="2026/12/06 12:10:08"/>
+    </Item6>
+    <Item7>
+      <Name Value="freetypelaz"/>
+      <Version Major="1"/>
+      <LastUsed Value="2026/12/06 12:10:08"/>
+    </Item7>
+    <Item8>
+      <Name Value="ideconfig"/>
+      <Version Major="1"/>
+      <LastUsed Value="2026/12/06 12:10:08"/>
+    </Item8>
+    <Item9>
+      <Name Value="idedebugger"/>
+      <Version Release="1"/>
+      <LastUsed Value="2026/12/06 12:10:08"/>
+    </Item9>
+    <Item10>
+      <Name Value="ideintf"/>
+      <Version Major="1"/>
+      <LastUsed Value="2026/12/06 12:10:08"/>
+    </Item10>
+    <Item11>
+      <Name Value="idepackager"/>
+      <Version Major="1"/>
+      <LastUsed Value="2026/12/06 12:10:08"/>
+    </Item11>
+    <Item12>
+      <Name Value="ideproject"/>
+      <Version Major="1"/>
+      <LastUsed Value="2026/12/06 12:10:08"/>
+    </Item12>
+    <Item13>
+      <Name Value="ideutilspkg"/>
+      <Version Major="1"/>
+      <LastUsed Value="2026/12/06 12:10:08"/>
+    </Item13>
+    <Item14>
+      <Name Value="laz.virtualtreeview_package"/>
+      <Version Major="5" Minor="5" Release="3" Build="1"/>
+      <LastUsed Value="2026/12/06 12:10:08"/>
+    </Item14>
+    <Item15>
+      <Name Value="lazcontroldsgn"/>
+      <LastUsed Value="2026/12/06 12:10:08"/>
+    </Item15>
+    <Item16>
+      <Name Value="lazcontrols"/>
+      <Version Major="1" Release="1"/>
+      <LastUsed Value="2026/12/06 12:10:08"/>
+    </Item16>
+    <Item17>
+      <Name Value="lazdebuggerfp"/>
+      <Version Major="1"/>
+      <LastUsed Value="2026/12/06 12:10:08"/>
+    </Item17>
+    <Item18>
+      <Name Value="lazdebuggerfplldb"/>
+      <LastUsed Value="2026/12/06 12:10:08"/>
+    </Item18>
+    <Item19>
+      <Name Value="lazdebuggergdbmi"/>
+      <Version Minor="1"/>
+      <LastUsed Value="2026/12/06 12:10:08"/>
+    </Item19>
+    <Item20>
+      <Name Value="lazdebuggerintf"/>
+      <Version Release="1"/>
+      <LastUsed Value="2026/12/06 12:10:08"/>
+    </Item20>
+    <Item21>
+      <Name Value="lazdebuggerlldb"/>
+      <LastUsed Value="2026/12/06 12:10:08"/>
+    </Item21>
+    <Item22>
+      <Name Value="lazedit"/>
+      <Version Major="1"/>
+      <LastUsed Value="2026/12/06 12:10:08"/>
+    </Item22>
+    <Item23>
+      <Name Value="lazutils"/>
+      <Version Major="1"/>
+      <LastUsed Value="2026/12/06 12:10:08"/>
+    </Item23>
+    <Item24>
+      <Name Value="lcl"/>
+      <Version Major="4" Minor="8"/>
+      <LastUsed Value="2026/12/06 12:10:08"/>
+    </Item24>
+    <Item25>
+      <Name Value="lclbase"/>
+      <Version Major="4" Minor="8"/>
+      <LastUsed Value="2026/12/06 12:10:08"/>
+    </Item25>
+    <Item26>
+      <Name Value="lclextensions_package"/>
+      <Version Minor="6" Release="1"/>
+      <LastUsed Value="2026/12/06 12:10:08"/>
+    </Item26>
+    <Item27>
+      <Name Value="synedit"/>
+      <Version Major="1"/>
+      <LastUsed Value="2026/12/06 12:10:08"/>
+    </Item27>
+  </GlobalPkgLinks>
+</CONFIG>
