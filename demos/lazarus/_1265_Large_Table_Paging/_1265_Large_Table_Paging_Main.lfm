@@ -1,0 +1,247 @@
+object PagingForm: TPagingForm
+  Left = 0
+  Top = 0
+  Caption = '十万行台账：翻页不翻车'
+  ClientHeight = 720
+  ClientWidth = 1020
+  Color = clBtnFace
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Constraints.MinHeight = 700
+  Constraints.MinWidth = 1000
+  Position = poScreenCenter
+  OnCreate = FormCreate
+  OnClose = FormClose
+  OnResize = FormResize
+  object pnlTop: TPanel
+    Left = 0
+    Top = 0
+    Width = 1020
+    Height = 122
+    Align = alTop
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 24
+      Top = 14
+      Width = 360
+      Height = 34
+      Caption = '十万行台账：翻页不翻车'
+      Font.Height = -26
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblPain: TLabel
+      Left = 24
+      Top = 58
+      Width = 960
+      Height = 24
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '十万行的表挂到表格控件上，一滚动就卡：要么每次从头数行，要么把整张表塞进内存。'
+      Font.Color = clGray
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object lblRule: TLabel
+      Left = 24
+      Top = 88
+      Width = 960
+      Height = 22
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '怎么用：① 生成十万行　② 直接跳到末页（看耗时）　③ 顺序翻五页　④ 再拿「每页一行」的窗口对照。'
+      Font.Color = clNavy
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+  end
+  object pnlButtons: TPanel
+    Left = 0
+    Top = 122
+    Width = 1020
+    Height = 62
+    Align = alTop
+    BevelOuter = bvNone
+    TabOrder = 1
+    object btnBuild: TButton
+      Left = 24
+      Top = 10
+      Width = 180
+      Height = 38
+      Caption = '① 生成 10 万行'
+      TabOrder = 0
+      OnClick = On_Build
+    end
+    object btnJump: TButton
+      Left = 216
+      Top = 10
+      Width = 150
+      Height = 38
+      Caption = '② 跳到末页'
+      Default = True
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 1
+      OnClick = On_Jump
+    end
+    object btnWalk: TButton
+      Left = 378
+      Top = 10
+      Width = 160
+      Height = 38
+      Caption = '③ 顺序翻 5 页'
+      TabOrder = 2
+      OnClick = On_Walk
+    end
+    object btnNarrow: TButton
+      Left = 550
+      Top = 10
+      Width = 170
+      Height = 38
+      Caption = '④ 每页一行对照'
+      TabOrder = 3
+      OnClick = On_Narrow
+    end
+    object lblHint: TLabel
+      Left = 736
+      Top = 4
+      Width = 280
+      Height = 30
+      Anchors = [akTop, akRight]
+      AutoSize = False
+      Caption = '页大小 50 行；窗口一小就逐行读。'
+      Font.Color = clGray
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      WordWrap = True
+    end
+  end
+  object sbStatus: TStatusBar
+    Left = 0
+    Top = 692
+    Width = 1020
+    Height = 28
+    Align = alBottom
+    Panels = <>
+    SimplePanel = True
+  end
+  object pnlCard: TPanel
+    Left = 628
+    Top = 192
+    Width = 384
+    Height = 492
+    Align = alRight
+    BevelOuter = bvNone
+    BorderSpacing.Around = 8
+    Color = 15328744
+    ParentBackground = False
+    TabOrder = 2
+    object lblVerdict: TLabel
+      Left = 18
+      Top = 18
+      Width = 348
+      Height = 66
+      Align = alTop
+      Alignment = taLeftJustify
+      AutoSize = False
+      Caption = '等待操作'
+      Font.Color = 4210688
+      Font.Height = -24
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Layout = tlCenter
+      WordWrap = True
+    end
+    object lblSub: TLabel
+      Left = 18
+      Top = 96
+      Width = 348
+      Height = 72
+      Align = alTop
+      AutoSize = False
+      Caption = '点「① 生成 10 万行」。'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      WordWrap = True
+    end
+    object mmoDetail: TMemo
+      Left = 18
+      Top = 178
+      Width = 348
+      Height = 294
+      Align = alClient
+      BorderSpacing.Around = 8
+      BorderStyle = bsNone
+      Font.Color = 4210752
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssVertical
+      TabOrder = 0
+    end
+  end
+  object sgRows: TStringGrid
+    Left = 12
+    Top = 196
+    Width = 608
+    Height = 484
+    Align = alClient
+    BorderSpacing.Around = 8
+    ColCount = 5
+    ColWidths = (
+      76
+      190
+      92
+      112
+      124)
+    DefaultRowHeight = 24
+    FixedCols = 0
+    RowCount = 2
+    Font.Height = -16
+    Font.Name = 'Microsoft YaHei UI'
+    ParentFont = False
+    Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goColSizing, goRangeSelect, goRowSelect]
+    TabOrder = 3
+  end
+  object pnlEmpty: TPanel
+    Left = 24
+    Top = 208
+    Width = 584
+    Height = 460
+    Align = alClient
+    BevelOuter = bvNone
+    BorderSpacing.Around = 8
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 4
+    object lblEmpty: TLabel
+      Left = 0
+      Top = 0
+      Width = 584
+      Height = 460
+      Align = alClient
+      Alignment = taCenter
+      AutoSize = False
+      Caption = '还没有数据，点「① 生成 10 万行」'
+      Font.Color = 8421504
+      Font.Height = -21
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Layout = tlCenter
+      WordWrap = True
+    end
+  end
+end

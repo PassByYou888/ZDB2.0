@@ -1,0 +1,295 @@
+object Trace_Form: TTrace_Form
+  Left = 0
+  Top = 0
+  Caption = '批次追溯'
+  ClientHeight = 770
+  ClientWidth = 1364
+  Color = clWhite
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = '微软雅黑'
+  Font.Style = []
+  Position = poScreenCenter
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnShow = FormShow
+  object pnlTop: TPanel
+    Left = 0
+    Top = 0
+    Width = 1364
+    Height = 78
+    Align = alTop
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 18
+      Top = 9
+      Width = 154
+      Height = 31
+      Caption = '批次追溯'
+      Font.Color = 3815994
+      Font.Height = -24
+      Font.Name = '微软雅黑'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblHint: TLabel
+      WordWrap = True
+      Left = 18
+      Top = 44
+      Width = 1320
+      Height = 29
+      AutoSize = False
+      Caption = '用途：按批次号或单号查一件物料走过哪几张单。检验单的批次通过它的来源单号挂到领料、入库、外协的实际流水上；查不到就留空，不猜。'
+      Font.Color = 8421504
+      Font.Height = -16
+      Font.Name = '微软雅黑'
+      Font.Style = []
+      ParentFont = False
+    end
+  end
+  object pnlBar: TPanel
+    Left = 0
+    Top = 70
+    Width = 1364
+    Height = 51
+    Align = alTop
+    BevelOuter = bvNone
+    Color = 16448250
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 1
+    object lblKey: TLabel
+      Left = 18
+      Top = 15
+      Width = 66
+      Height = 29
+      Caption = '批次/单号'
+      Font.Color = 6316128
+      Font.Height = -16
+      Font.Name = '微软雅黑'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblKind: TLabel
+      Left = 436
+      Top = 15
+      Width = 66
+      Height = 29
+      Caption = '流水类型'
+      Font.Color = 6316128
+      Font.Height = -16
+      Font.Name = '微软雅黑'
+      Font.Style = []
+      ParentFont = False
+    end
+    object edKey: TEdit
+      Left = 92
+      Top = 11
+      Width = 330
+      Height = 28
+      TabOrder = 0
+      OnKeyPress = edKeyKeyPress
+    end
+    object cbKind: TComboBox
+      Left = 508
+      Top = 11
+      Width = 165
+      Height = 28
+      Style = csDropDownList
+      TabOrder = 1
+      OnChange = cbKindChange
+    end
+    object btnFind: TButton
+      Left = 689
+      Top = 9
+      Width = 110
+      Height = 33
+      Caption = '查询'
+      Font.Color = 3815994
+      Font.Height = -16
+      Font.Name = '微软雅黑'
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 2
+      OnClick = btnFindClick
+    end
+    object btnClear: TButton
+      Left = 810
+      Top = 9
+      Width = 110
+      Height = 33
+      Caption = '清空条件'
+      Font.Color = 3815994
+      Font.Height = -16
+      Font.Name = '微软雅黑'
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 3
+      OnClick = btnClearClick
+    end
+    object lblRange: TLabel
+      WordWrap = True
+      Left = 942
+      Top = 15
+      Width = 396
+      Height = 29
+      AutoSize = False
+      Caption = '范围：全部流水'
+      Font.Color = 8421504
+      Font.Height = -16
+      Font.Name = '微软雅黑'
+      Font.Style = []
+      ParentFont = False
+    end
+  end
+  object pnlFoot: TPanel
+    Left = 0
+    Top = 737
+    Width = 1364
+    Height = 41
+    Align = alBottom
+    BevelOuter = bvNone
+    Color = 16448250
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 2
+    object lblStatus: TLabel
+      WordWrap = True
+      Left = 0
+      Top = 0
+      Width = 1364
+      Height = 33
+      Align = alClient
+      BorderSpacing.Left = 12
+      BorderSpacing.Top = 5
+      BorderSpacing.Right = 12
+      BorderSpacing.Bottom = 5
+      AutoSize = False
+      Caption = '就绪'
+      Font.Color = 6316128
+      Font.Height = -16
+      Font.Name = '微软雅黑'
+      Font.Style = []
+      ParentFont = False
+      Layout = tlCenter
+    end
+  end
+  object pnlLeft: TPanel
+    Left = 0
+    Top = 121
+    Width = 902
+    Height = 616
+    Align = alLeft
+    BevelOuter = bvNone
+    BorderWidth = 12
+    TabOrder = 3
+    object sgFlow: TStringGrid
+      Left = 13
+      Top = 13
+      Width = 876
+      Height = 330
+      Align = alClient
+      ColCount = 8
+      DefaultRowHeight = 33
+      FixedCols = 0
+      RowCount = 2
+      Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect, goColSizing, goRowSelect]
+      TabOrder = 0
+      ColWidths = (
+        97
+        73
+        119
+        101
+        163
+        53
+        77
+        86)
+    end
+    object lblQc: TLabel
+      WordWrap = True
+      Left = 13
+      Top = 343
+      Width = 876
+      Height = 29
+      Align = alBottom
+      AutoSize = False
+      Caption = '  与这些单号相关的检验记录'
+      Font.Color = 6316128
+      Font.Height = -16
+      Font.Name = '微软雅黑'
+      Font.Style = []
+      ParentFont = False
+      Layout = tlCenter
+    end
+    object sgQc: TStringGrid
+      Left = 13
+      Top = 370
+      Width = 876
+      Height = 233
+      Align = alBottom
+      ColCount = 8
+      DefaultRowHeight = 33
+      FixedCols = 0
+      RowCount = 2
+      Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect, goColSizing, goRowSelect]
+      TabOrder = 2
+      ColWidths = (
+        92
+        73
+        114
+        101
+        172
+        62
+        62
+        62)
+    end
+  end
+  object pnlSum: TPanel
+    Left = 902
+    Top = 121
+    Width = 462
+    Height = 616
+    Align = alClient
+    BevelOuter = bvNone
+    BorderWidth = 12
+    TabOrder = 4
+    object lblSum: TLabel
+      WordWrap = True
+      Left = 13
+      Top = 13
+      Width = 436
+      Height = 29
+      Align = alTop
+      AutoSize = False
+      Caption = '  按物料汇总：进、出与结存金额'
+      Font.Color = 6316128
+      Font.Height = -16
+      Font.Name = '微软雅黑'
+      Font.Style = []
+      ParentFont = False
+      Layout = tlCenter
+    end
+    object sgSum: TStringGrid
+      Left = 13
+      Top = 40
+      Width = 436
+      Height = 563
+      Align = alClient
+      ColCount = 4
+      DefaultRowHeight = 33
+      FixedCols = 0
+      RowCount = 2
+      Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect, goColSizing, goRowSelect]
+      TabOrder = 1
+      ColWidths = (
+        165
+        77
+        77
+        92)
+    end
+  end
+end

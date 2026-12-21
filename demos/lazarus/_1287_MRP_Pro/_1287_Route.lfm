@@ -1,0 +1,287 @@
+object Route_Form: TRoute_Form
+  Left = 0
+  Top = 0
+  Caption = '工艺路线'
+  ClientHeight = 704
+  ClientWidth = 1210
+  Color = clWhite
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = '微软雅黑'
+  Font.Style = []
+  Position = poScreenCenter
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnShow = FormShow
+  object pnlTop: TPanel
+    Left = 0
+    Top = 0
+    Width = 1210
+    Height = 78
+    Align = alTop
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 18
+      Top = 9
+      Width = 154
+      Height = 31
+      Caption = '工艺路线'
+      Font.Color = 3815994
+      Font.Height = -24
+      Font.Name = '微软雅黑'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblHint: TLabel
+      WordWrap = True
+      Left = 18
+      Top = 44
+      Width = 1166
+      Height = 29
+      AutoSize = False
+      Caption = '用途：维护产品的加工工序与工时。左栏点选一条工艺，右下表格填工序号、名称、工作中心与工时。'
+      Font.Color = 8421504
+      Font.Height = -16
+      Font.Name = '微软雅黑'
+      Font.Style = []
+      ParentFont = False
+    end
+  end
+  object pnlHead: TPanel
+    Left = 0
+    Top = 70
+    Width = 1210
+    Height = 90
+    Align = alTop
+    BevelOuter = bvNone
+    Color = 16448250
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 1
+    object lblMat: TLabel
+      Left = 13
+      Top = 3
+      Width = 44
+      Height = 29
+      Caption = '物料'
+      Font.Color = 6316128
+      Font.Height = -16
+      Font.Name = '微软雅黑'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblVer: TLabel
+      Left = 301
+      Top = 3
+      Width = 44
+      Height = 29
+      Caption = '版本'
+      Font.Color = 6316128
+      Font.Height = -16
+      Font.Name = '微软雅黑'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblNote: TLabel
+      Left = 13
+      Top = 59
+      Width = 616
+      Height = 29
+      Caption = '提示：工序号建议 10、20、30 递增；准备工时按单计，单件工时按件计。'
+      Font.Color = 8421504
+      Font.Height = -16
+      Font.Name = '微软雅黑'
+      Font.Style = []
+      ParentFont = False
+    end
+    object cbMat: TComboBox
+      Left = 13
+      Top = 26
+      Width = 275
+      Height = 28
+      Style = csDropDownList
+      TabOrder = 0
+    end
+    object edVer: TEdit
+      Left = 301
+      Top = 26
+      Width = 62
+      Height = 28
+      TabOrder = 1
+    end
+    object chkEnabled: TCheckBox
+      Left = 383
+      Top = 31
+      Width = 66
+      Height = 22
+      Caption = '启用'
+      TabOrder = 2
+    end
+    object btnNew: TButton
+      Left = 836
+      Top = 22
+      Width = 110
+      Height = 35
+      Caption = '新建工艺'
+      Font.Color = 3815994
+      Font.Height = -16
+      Font.Name = '微软雅黑'
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 3
+      OnClick = btnNewClick
+    end
+    object btnSave: TButton
+      Left = 955
+      Top = 22
+      Width = 110
+      Height = 35
+      Caption = '保存工艺'
+      Font.Color = 3815994
+      Font.Height = -16
+      Font.Name = '微软雅黑'
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 4
+      OnClick = btnSaveClick
+    end
+    object btnCalc: TButton
+      Left = 1074
+      Top = 22
+      Width = 114
+      Height = 35
+      Caption = '工时预览'
+      Font.Color = 6316128
+      Font.Height = -16
+      Font.Name = '微软雅黑'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 5
+      OnClick = btnCalcClick
+    end
+  end
+  object pnlFoot: TPanel
+    Left = 0
+    Top = 671
+    Width = 1210
+    Height = 41
+    Align = alBottom
+    BevelOuter = bvNone
+    Color = 16448250
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 2
+    object lblStatus: TLabel
+      WordWrap = True
+      Left = 0
+      Top = 0
+      Width = 1210
+      Height = 33
+      Align = alClient
+      BorderSpacing.Left = 12
+      BorderSpacing.Top = 5
+      BorderSpacing.Right = 12
+      BorderSpacing.Bottom = 5
+      AutoSize = False
+      Caption = '就绪'
+      Font.Color = 6316128
+      Font.Height = -16
+      Font.Name = '微软雅黑'
+      Font.Style = []
+      ParentFont = False
+      Layout = tlCenter
+    end
+  end
+  object pnlLeft: TPanel
+    Left = 0
+    Top = 154
+    Width = 374
+    Height = 517
+    Align = alLeft
+    BevelOuter = bvNone
+    BorderWidth = 12
+    TabOrder = 3
+    object lblListCap: TLabel
+      Left = 13
+      Top = 13
+      Width = 348
+      Height = 29
+      Align = alTop
+      Caption = '已有工艺'
+      Font.Color = 3815994
+      Font.Height = -17
+      Font.Name = '微软雅黑'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Layout = tlCenter
+    end
+    object sgList: TStringGrid
+      Left = 13
+      Top = 37
+      Width = 348
+      Height = 466
+      Align = alClient
+      ColCount = 4
+      DefaultRowHeight = 33
+      FixedCols = 0
+      RowCount = 2
+      Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect, goColSizing, goRowSelect]
+      TabOrder = 0
+      OnSelectCell = sgListSelectCell
+      ColWidths = (
+        165
+        48
+        66
+        51)
+    end
+  end
+  object pnlOps: TPanel
+    Left = 374
+    Top = 154
+    Width = 836
+    Height = 517
+    Align = alClient
+    BevelOuter = bvNone
+    BorderWidth = 12
+    TabOrder = 4
+    object lblOpsCap: TLabel
+      Left = 13
+      Top = 13
+      Width = 810
+      Height = 29
+      Align = alTop
+      Caption = '工序明细（可直接编辑）'
+      Font.Color = 3815994
+      Font.Height = -17
+      Font.Name = '微软雅黑'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Layout = tlCenter
+    end
+    object sgOps: TStringGrid
+      Left = 13
+      Top = 37
+      Width = 810
+      Height = 466
+      Align = alClient
+      ColCount = 6
+      DefaultRowHeight = 33
+      FixedCols = 0
+      RowCount = 11
+      Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect, goColSizing, goEditing]
+      TabOrder = 0
+      OnSetEditText = sgOpsSetEditText
+      ColWidths = (
+        77
+        198
+        132
+        121
+        121
+        66)
+    end
+  end
+end

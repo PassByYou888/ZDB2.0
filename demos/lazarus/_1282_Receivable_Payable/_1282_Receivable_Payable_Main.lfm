@@ -1,0 +1,230 @@
+object ArApForm: TArApForm
+  Left = 0
+  Top = 0
+  Caption = '往来：发票、收款、核销与账龄'
+  ClientHeight = 740
+  ClientWidth = 1280
+  Color = clBtnFace
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Constraints.MinHeight = 700
+  Constraints.MinWidth = 1024
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnResize = FormResize
+  object pnlTop: TPanel
+    Left = 0
+    Top = 0
+    Width = 1280
+    Height = 118
+    Align = alTop
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 16
+      Top = 10
+      Width = 900
+      Height = 34
+      AutoSize = False
+      Caption = '往来：钱先冲哪张单，账龄就从哪天算'
+      Font.Height = -26
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblPain: TLabel
+      Anchors = [akLeft, akTop, akRight]
+      Left = 16
+      Top = 48
+      Width = 1220
+      Height = 24
+      AutoSize = False
+      Caption = '客户欠多少不是一句话：每张发票冲了多少、剩多少、逾期几天，都要能一行一行指出来。'
+      Font.Color = 6579300
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblRule: TLabel
+      Anchors = [akLeft, akTop, akRight]
+      Left = 16
+      Top = 82
+      Width = 1220
+      Height = 22
+      AutoSize = False
+      Caption = '① 建档与开票 ② 收款按到期日逐张冲抵 ③ 多收的钱转预收 ④ 账龄五档 ⑤ 两张恒等式对账。'
+      Font.Color = 8421504
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+  end
+  object pnlButtons: TPanel
+    Left = 0
+    Top = 118
+    Width = 1280
+    Height = 58
+    Align = alTop
+    BevelOuter = bvNone
+    TabOrder = 1
+    object btnBook: TButton
+      Left = 12
+      Top = 10
+      Width = 190
+      Height = 36
+      Caption = '① 建档与开票'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 0
+      OnClick = On_Book
+    end
+    object btnCash: TButton
+      Left = 212
+      Top = 10
+      Width = 190
+      Height = 36
+      Caption = '② 收款核销'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 1
+      OnClick = On_Cash
+    end
+    object btnPrepay: TButton
+      Left = 412
+      Top = 10
+      Width = 190
+      Height = 36
+      Caption = '③ 预收'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 2
+      OnClick = On_Prepay
+    end
+    object btnAge: TButton
+      Left = 612
+      Top = 10
+      Width = 190
+      Height = 36
+      Caption = '④ 账龄分析'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 3
+      OnClick = On_Age
+    end
+    object btnRec: TButton
+      Left = 812
+      Top = 10
+      Width = 190
+      Height = 36
+      Caption = '⑤ 往来对账'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 4
+      OnClick = On_Rec
+    end
+  end
+  object pnlCard: TPanel
+    Left = 940
+    Top = 176
+    Width = 340
+    Height = 540
+    Align = alRight
+    BevelOuter = bvNone
+    Color = 15333352
+    ParentBackground = False
+    TabOrder = 2
+    object lblVerdict: TLabel
+      Left = 20
+      Top = 18
+      Width = 300
+      Height = 62
+      AutoSize = False
+      Caption = '往来：先记发票，再按到期日冲'
+      Font.Color = 4226880
+      Font.Height = -21
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      WordWrap = True
+    end
+    object lblSub: TLabel
+      Left = 20
+      Top = 86
+      Width = 300
+      Height = 56
+      AutoSize = False
+      Caption = '点「① 建档与开票」开始。五页走完，两张表能对上。'
+      Font.Color = clGrayText
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      WordWrap = True
+    end
+    object mmoDetail: TMemo
+      Left = 16
+      Top = 150
+      Width = 288
+      Height = 370
+      BorderStyle = bsNone
+      Color = 15333352
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      Lines.Strings = (
+        '')
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssVertical
+      WordWrap = True
+      TabOrder = 0
+    end
+  end
+  object sgCells: TStringGrid
+    Left = 0
+    Top = 176
+    Width = 940
+    Height = 540
+    Align = alClient
+    ColCount = 6
+    ColWidths = (
+      120
+      230
+      150
+      130
+      110
+      200)
+    DefaultRowHeight = 26
+    FixedCols = 0
+    RowCount = 2
+    FixedRows = 1
+    Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect]
+    TabOrder = 3
+    OnSelectCell = Grid_Select
+  end
+  object sbStatus: TStatusBar
+    Left = 0
+    Top = 712
+    Width = 1280
+    Height = 28
+    Align = alBottom
+    Panels = <>
+    SimplePanel = True
+  end
+end

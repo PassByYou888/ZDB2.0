@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CONFIG>
+  <ProjectOptions>
+    <Version Value="12"/>
+    <PathDelim Value="\"/>
+    <General>
+      <Flags>
+        <MainUnitHasCreateFormStatements Value="True"/>
+        <MainUnitHasTitleStatement Value="True"/>
+        <MainUnitHasScaledStatement Value="False"/>
+      </Flags>
+      <SessionStorage Value="InProjectDir"/>
+      <Title Value="_1288_POS_Pro"/>
+      <UseAppBundle Value="False"/>
+      <ResourceType Value="res"/>
+    </General>
+    <BuildModes Count="1">
+      <Item1 Name="default" Default="True"/>
+    </BuildModes>
+    <PublishOptions>
+      <Version Value="2"/>
+    </PublishOptions>
+    <RunParams>
+      <FormatVersion Value="2"/>
+      <Modes Count="1">
+        <Mode0 Name="default"/>
+      </Modes>
+    </RunParams>
+    <RequiredPackages Count="1">
+      <Item1>
+        <PackageName Value="LCL"/>
+      </Item1>
+    </RequiredPackages>
+    <Units Count="19">
+      <Unit0>
+        <Filename Value="_1288_POS_Pro.lpr"/>
+        <IsPartOfProject Value="True"/>
+      </Unit0>
+      <Unit1>
+        <Filename Value="_1288_Core.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="_1288_Core"/>
+      </Unit1>
+      <Unit2>
+        <Filename Value="_1288_Pos_Core.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="_1288_Pos_Core"/>
+      </Unit2>
+      <Unit3>
+        <Filename Value="_1288_Seed.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="_1288_Seed"/>
+      </Unit3>
+      <Unit4>
+        <Filename Value="_1288_Ui.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="_1288_Ui"/>
+      </Unit4>
+      <Unit5>
+        <Filename Value="_1288_Ask.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="Ask_Form"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="_1288_Ask"/>
+      </Unit5>
+      <Unit6>
+        <Filename Value="_1288_Pos.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="Pos_Form"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="_1288_Pos"/>
+      </Unit6>
+      <Unit7>
+        <Filename Value="_1288_Shelf.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="Shelf_Form"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="_1288_Shelf"/>
+      </Unit7>
+      <Unit8>
+        <Filename Value="_1288_Member.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="Member_Form"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="_1288_Member"/>
+      </Unit8>
+      <Unit9>
+        <Filename Value="_1288_Promo.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="Promo_Form"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="_1288_Promo"/>
+      </Unit9>
+      <Unit10>
+        <Filename Value="_1288_Shift.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="Shift_Form"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="_1288_Shift"/>
+      </Unit10>
+      <Unit11>
+        <Filename Value="_1288_Bill.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="Bill_Form"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="_1288_Bill"/>
+      </Unit11>
+      <Unit12>
+        <Filename Value="_1288_Item.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="Item_Form"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="_1288_Item"/>
+      </Unit12>
+      <Unit13>
+        <Filename Value="_1288_Wh.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="Wh_Form"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="_1288_Wh"/>
+      </Unit13>
+      <Unit14>
+        <Filename Value="_1288_Partner.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="Partner_Form"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="_1288_Partner"/>
+      </Unit14>
+      <Unit15>
+        <Filename Value="_1288_Doc.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="Doc_Form"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="_1288_Doc"/>
+      </Unit15>
+      <Unit16>
+        <Filename Value="_1288_Rep.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="Rep_Form"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="_1288_Rep"/>
+      </Unit16>
+      <Unit17>
+        <Filename Value="_1288_Settle.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="Settle_Form"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="_1288_Settle"/>
+      </Unit17>
+      <Unit18>
+        <Filename Value="_1288_Main.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="Main_Form"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="_1288_Main"/>
+      </Unit18>
+    </Units>
+  </ProjectOptions>
+  <CompilerOptions>
+    <Version Value="11"/>
+    <PathDelim Value="\"/>
+    <Target>
+      <Filename Value="..\Binary\_1288_POS_Pro"/>
+    </Target>
+    <SearchPaths>
+      <IncludeFiles Value="$(ProjOutDir)"/>
+      <OtherUnitFiles Value="..\Common"/>
+      <UnitOutputDirectory Value="..\Temp\dcu\_1288_POS_Pro"/>
+    </SearchPaths>
+    <Parsing>
+      <Style Value="1"/>
+      <SyntaxOptions>
+        <CStyleMacros Value="True"/>
+      </SyntaxOptions>
+    </Parsing>
+    <Linking>
+      <Options>
+        <Win32>
+          <GraphicApplication Value="True"/>
+        </Win32>
+      </Options>
+      <Debugging>
+        <GenerateDebugInfo Value="False"/>
+        <RunWithoutDebug Value="True"/>
+        <StripSymbols Value="True"/>
+      </Debugging>
+    </Linking>
+  </CompilerOptions>
+  <Debugging>
+    <Exceptions Count="3">
+      <Item1>
+        <Name Value="EAbort"/>
+      </Item1>
+      <Item2>
+        <Name Value="ECodetoolError"/>
+      </Item2>
+      <Item3>
+        <Name Value="EFOpenError"/>
+      </Item3>
+    </Exceptions>
+  </Debugging>
+</CONFIG>

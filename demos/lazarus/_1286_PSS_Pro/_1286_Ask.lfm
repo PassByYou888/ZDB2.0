@@ -1,0 +1,61 @@
+object Ask_Form: TAsk_Form
+  Left = 0
+  Top = 0
+  BorderIcons = [biSystemMenu]
+  BorderStyle = bsDialog
+  Caption = '请确认'
+  ClientHeight = 200
+  ClientWidth = 500
+  Color = clWhite
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poMainFormCenter
+  OnCreate = FormCreate
+  object pnlBody: TPanel
+    Left = 0
+    Top = 0
+    Width = 500
+    Height = 200
+    Align = alClient
+    BevelOuter = bvNone
+    Color = 16448250
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object lblText: TLabel
+      Left = 24
+      Top = 24
+      Width = 452
+      Height = 96
+      Caption = '请确认'
+      Font.Color = 3815994
+      Font.Height = -18
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      AutoSize = False
+      WordWrap = True
+    end
+    object btnYes: TButton
+      Left = 240
+      Top = 140
+      Width = 116
+      Height = 38
+      Caption = '确定'
+      TabOrder = 0
+      OnClick = btnYesClick
+    end
+    object btnNo: TButton
+      Left = 364
+      Top = 140
+      Width = 116
+      Height = 38
+      Cancel = True
+      Caption = '取消'
+      TabOrder = 1
+      OnClick = btnNoClick
+    end
+  end
+end

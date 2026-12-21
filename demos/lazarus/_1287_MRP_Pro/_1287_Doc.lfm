@@ -1,0 +1,246 @@
+object Doc_Form: TDoc_Form
+  Left = 0
+  Top = 0
+  Caption = '单据中心'
+  ClientHeight = 748
+  ClientWidth = 1210
+  Color = clWhite
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = '微软雅黑'
+  Font.Style = []
+  Position = poScreenCenter
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnShow = FormShow
+  object pnlTop: TPanel
+    Left = 0
+    Top = 0
+    Width = 1210
+    Height = 78
+    Align = alTop
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 18
+      Top = 9
+      Width = 154
+      Height = 31
+      Caption = '单据中心'
+      Font.Color = 3815994
+      Font.Height = -24
+      Font.Name = '微软雅黑'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblHint: TLabel
+      WordWrap = True
+      Left = 18
+      Top = 44
+      Width = 1166
+      Height = 29
+      AutoSize = False
+      Caption = '用途：查询已过账的领料 / 报工 / 入库单据与库存台账，并可导出 CSV。单据不可修改，只能新增冲正。'
+      Font.Color = 8421504
+      Font.Height = -16
+      Font.Name = '微软雅黑'
+      Font.Style = []
+      ParentFont = False
+    end
+  end
+  object pnlBar: TPanel
+    Left = 0
+    Top = 664
+    Width = 1210
+    Height = 51
+    Align = alBottom
+    BevelOuter = bvNone
+    Color = 16448250
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 1
+    object btnRefresh: TButton
+      Left = 13
+      Top = 7
+      Width = 121
+      Height = 37
+      Caption = '刷新'
+      Font.Color = 3815994
+      Font.Height = -16
+      Font.Name = '微软雅黑'
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 0
+      OnClick = btnRefreshClick
+    end
+    object btnStock: TButton
+      Left = 145
+      Top = 7
+      Width = 143
+      Height = 37
+      Caption = '导出库存 CSV'
+      Font.Color = 6316128
+      Font.Height = -16
+      Font.Name = '微软雅黑'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 1
+      OnClick = btnStockClick
+    end
+    object btnLedger: TButton
+      Left = 299
+      Top = 7
+      Width = 143
+      Height = 37
+      Caption = '导出台账 CSV'
+      Font.Color = 6316128
+      Font.Height = -16
+      Font.Name = '微软雅黑'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 2
+      OnClick = btnLedgerClick
+    end
+  end
+  object pnlFoot: TPanel
+    Left = 0
+    Top = 715
+    Width = 1210
+    Height = 41
+    Align = alBottom
+    BevelOuter = bvNone
+    Color = 16448250
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 2
+    object lblStatus: TLabel
+      WordWrap = True
+      Left = 0
+      Top = 0
+      Width = 1210
+      Height = 33
+      Align = alClient
+      BorderSpacing.Left = 12
+      BorderSpacing.Top = 5
+      BorderSpacing.Right = 12
+      BorderSpacing.Bottom = 5
+      AutoSize = False
+      Caption = '就绪'
+      Font.Color = 6316128
+      Font.Height = -16
+      Font.Name = '微软雅黑'
+      Font.Style = []
+      ParentFont = False
+      Layout = tlCenter
+    end
+  end
+  object pcDoc: TPageControl
+    Left = 0
+    Top = 70
+    Width = 1210
+    Height = 594
+    ActivePage = tsIssue
+    Align = alClient
+    TabOrder = 3
+    object tsIssue: TTabSheet
+      Caption = '领料单'
+      object sgIssue: TStringGrid
+        Left = 0
+        Top = 0
+        Width = 1201
+        Height = 557
+        Align = alClient
+        ColCount = 5
+        DefaultRowHeight = 33
+        FixedCols = 0
+        RowCount = 2
+        Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect, goColSizing, goRowSelect]
+        TabOrder = 0
+        ColWidths = (
+          143
+          110
+          143
+          77
+          121)
+      end
+    end
+    object tsReport: TTabSheet
+      Caption = '报工单'
+      object sgReport: TStringGrid
+        Left = 0
+        Top = 0
+        Width = 1201
+        Height = 557
+        Align = alClient
+        ColCount = 8
+        DefaultRowHeight = 33
+        FixedCols = 0
+        RowCount = 2
+        Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect, goColSizing, goRowSelect]
+        TabOrder = 0
+        ColWidths = (
+          143
+          110
+          143
+          66
+          77
+          77
+          88
+          110)
+      end
+    end
+    object tsReceipt: TTabSheet
+      Caption = '完工入库单'
+      object sgReceipt: TStringGrid
+        Left = 0
+        Top = 0
+        Width = 1201
+        Height = 557
+        Align = alClient
+        ColCount = 7
+        DefaultRowHeight = 33
+        FixedCols = 0
+        RowCount = 2
+        Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect, goColSizing, goRowSelect]
+        TabOrder = 0
+        ColWidths = (
+          143
+          110
+          143
+          88
+          110
+          110
+          110)
+      end
+    end
+    object tsLedger: TTabSheet
+      Caption = '库存台账'
+      object sgLedger: TStringGrid
+        Left = 0
+        Top = 0
+        Width = 1201
+        Height = 557
+        Align = alClient
+        ColCount = 9
+        DefaultRowHeight = 33
+        FixedCols = 0
+        RowCount = 2
+        Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect, goColSizing, goRowSelect]
+        TabOrder = 0
+        ColWidths = (
+          110
+          132
+          88
+          176
+          66
+          77
+          77
+          77
+          99)
+      end
+    end
+  end
+end

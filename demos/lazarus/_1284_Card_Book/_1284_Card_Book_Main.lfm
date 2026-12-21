@@ -1,0 +1,281 @@
+object CardBookForm: TCardBookForm
+  Left = 0
+  Top = 0
+  Caption = '名片簿'
+  ClientHeight = 720
+  ClientWidth = 1020
+  Color = clBtnFace
+  Constraints.MinHeight = 700
+  Constraints.MinWidth = 1024
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnShow = FormShow
+  OnResize = FormResize
+  object pnlTop: TPanel
+    Left = 0
+    Top = 0
+    Width = 1020
+    Height = 122
+    Align = alTop
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 16
+      Top = 8
+      Width = 300
+      Height = 36
+      Caption = '名片簿'
+      Font.Color = clWindowText
+      Font.Height = -26
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblPain: TLabel
+      Left = 16
+      Top = 50
+      Width = 960
+      Height = 24
+      AutoSize = False
+      Caption = 
+        '一个人换过公司，名片上的公司就变了，「在哪家公司认识的」也跟着丢了。'
+      Font.Color = clGray
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblRule: TLabel
+      Left = 16
+      Top = 84
+      Width = 960
+      Height = 26
+      AutoSize = False
+      Caption = 
+        '怎么用：① 建账发卡　② 输入关键词找人　③ 换公司（旧公司进关系表）　④ 查' +
+        '重　⑤ 导出 vCard'
+      Font.Color = clNavy
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+  end
+  object pnlButtons: TPanel
+    Left = 0
+    Top = 122
+    Width = 1020
+    Height = 62
+    Align = alTop
+    BevelOuter = bvNone
+    Color = 15790320
+    ParentBackground = False
+    TabOrder = 1
+    object btnSeed: TButton
+      Left = 20
+      Top = 12
+      Width = 150
+      Height = 38
+      Caption = '① 建账发卡'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      TabOrder = 0
+      OnClick = On_Seed
+    end
+    object edtSearch: TEdit
+      Left = 182
+      Top = 15
+      Width = 148
+      Height = 32
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      TabOrder = 1
+      Text = '云图'
+    end
+    object btnSearch: TButton
+      Left = 338
+      Top = 12
+      Width = 110
+      Height = 38
+      Caption = '② 找人'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      TabOrder = 2
+      OnClick = On_Search
+    end
+    object btnMove: TButton
+      Left = 456
+      Top = 12
+      Width = 140
+      Height = 38
+      Caption = '③ 换公司'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      TabOrder = 3
+      OnClick = On_Move
+    end
+    object btnDup: TButton
+      Left = 604
+      Top = 12
+      Width = 120
+      Height = 38
+      Caption = '④ 查重'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      TabOrder = 4
+      OnClick = On_Dup
+    end
+    object btnExport: TButton
+      Left = 732
+      Top = 12
+      Width = 120
+      Height = 38
+      Caption = '⑤ 导出'
+      Default = True
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 5
+      OnClick = On_Export
+    end
+    object lblHint: TLabel
+      Left = 862
+      Top = 14
+      Width = 152
+      Height = 40
+      Anchors = [akTop, akRight]
+      Caption = '点一行，看整张卡'
+      Font.Color = clGray
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+  end
+  object sbStatus: TStatusBar
+    Left = 0
+    Top = 692
+    Width = 1020
+    Height = 28
+    Align = alBottom
+    Panels = <>
+    SimplePanel = True
+  end
+  object pnlCard: TPanel
+    Left = 690
+    Top = 184
+    Width = 330
+    Height = 508
+    Align = alRight
+    BevelOuter = bvNone
+    Color = 15328744
+    ParentBackground = False
+    TabOrder = 2
+    object lblVerdict: TLabel
+      Left = 18
+      Top = 14
+      Width = 294
+      Height = 66
+      AutoSize = False
+      Caption = '等待操作'
+      Font.Color = 4210688
+      Font.Height = -24
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Layout = tlCenter
+      WordWrap = True
+    end
+    object lblSub: TLabel
+      Left = 18
+      Top = 88
+      Width = 294
+      Height = 72
+      AutoSize = False
+      Caption = '点「① 建账发卡」灌 12 张名片。'
+      Font.Color = clWindowText
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      WordWrap = True
+    end
+    object mmoDetail: TMemo
+      Left = 18
+      Top = 170
+      Width = 294
+      Height = 324
+      BorderStyle = bsSingle
+      Color = clWhite
+      Font.Color = 4210752
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssVertical
+      WordWrap = True
+      TabOrder = 0
+    end
+  end
+  object sgRows: TStringGrid
+    Left = 0
+    Top = 184
+    Width = 690
+    Height = 508
+    Align = alNone
+    ColCount = 6
+    DefaultRowHeight = 24
+    FixedCols = 0
+    RowCount = 2
+    Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goColSizing, goRangeSelect, goRowSelect]
+    Font.Height = -16
+    Font.Name = 'Microsoft YaHei UI'
+    ParentFont = False
+    TabOrder = 3
+    Visible = False
+    OnSelectCell = On_Pick
+  end
+  object pnlEmpty: TPanel
+    Left = 0
+    Top = 184
+    Width = 690
+    Height = 508
+    Align = alNone
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 4
+    object lblEmpty: TLabel
+      Left = 0
+      Top = 0
+      Width = 690
+      Height = 508
+      Align = alClient
+      Alignment = taCenter
+      AutoSize = False
+      Caption = '还没有名片，点「① 建账发卡」'
+      Font.Color = 8421504
+      Font.Height = -21
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      Layout = tlCenter
+      WordWrap = True
+    end
+  end
+end

@@ -1,0 +1,300 @@
+object Shelf_Form: TShelf_Form
+  Left = 0
+  Top = 0
+  Caption = '货架与陈列'
+  ClientHeight = 762
+  ClientWidth = 1322
+  Color = clWhite
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnShow = FormShow
+  object pnlTop: TPanel
+    Left = 0
+    Top = 0
+    Width = 1322
+    Height = 72
+    Align = alTop
+    BevelOuter = bvNone
+    Color = 15921906
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 20
+      Top = 18
+      Width = 134
+      Height = 27
+      Caption = '货架与陈列'
+      Font.Color = 3815994
+      Font.Height = -19
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblNote: TLabel
+      Left = 190
+      Top = 25
+      Width = 67
+      Height = 19
+      Caption = '查找'
+    end
+    object edSearch: TEdit
+      Left = 242
+      Top = 20
+      Width = 246
+      Height = 29
+      TabOrder = 0
+      TextHint = '货架编码 / 商品编码 / 名称'
+      OnChange = edSearchChange
+    end
+    object btnRefill: TButton
+      Left = 717
+      Top = 19
+      Width = 134
+      Height = 34
+      Anchors = [akTop, akRight]
+      Caption = '补货清单'
+      TabOrder = 1
+      OnClick = btnRefillClick
+    end
+    object btnClose: TButton
+      Left = 862
+      Top = 19
+      Width = 112
+      Height = 34
+      Anchors = [akTop, akRight]
+      Caption = '关闭'
+      TabOrder = 2
+    end
+  end
+  object pnlRight: TPanel
+    Left = 851
+    Top = 72
+    Width = 470
+    Height = 690
+    Align = alRight
+    BevelOuter = bvNone
+    Color = 16448250
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 1
+    object lblShelfCap: TLabel
+      Left = 18
+      Top = 9
+      Width = 67
+      Height = 19
+      Caption = '货架档案'
+      Font.Color = 3815994
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblCode: TLabel
+      Left = 18
+      Top = 45
+      Width = 67
+      Height = 19
+      Caption = '货架编码'
+    end
+    object lblName: TLabel
+      Left = 18
+      Top = 85
+      Width = 67
+      Height = 19
+      Caption = '货架名称'
+    end
+    object lblZone: TLabel
+      Left = 18
+      Top = 125
+      Width = 67
+      Height = 19
+      Caption = '温区'
+    end
+    object lblAddr: TLabel
+      Left = 18
+      Top = 166
+      Width = 67
+      Height = 19
+      Caption = '位置'
+    end
+    object lblSlotCap: TLabel
+      Left = 18
+      Top = 249
+      Width = 112
+      Height = 19
+      Caption = '货位（上架）'
+      Font.Color = 3815994
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblItemCode: TLabel
+      Left = 18
+      Top = 284
+      Width = 67
+      Height = 19
+      Caption = '商品编码'
+    end
+    object lblFace: TLabel
+      Left = 18
+      Top = 325
+      Width = 45
+      Height = 19
+      Caption = '排面'
+    end
+    object lblMin: TLabel
+      Left = 179
+      Top = 325
+      Width = 45
+      Height = 19
+      Caption = '下限'
+    end
+    object lblMax: TLabel
+      Left = 325
+      Top = 325
+      Width = 45
+      Height = 19
+      Caption = '上限'
+    end
+    object edCode: TEdit
+      Left = 101
+      Top = 40
+      Width = 146
+      Height = 29
+      TabOrder = 0
+    end
+    object edName: TEdit
+      Left = 101
+      Top = 81
+      Width = 336
+      Height = 29
+      TabOrder = 1
+    end
+    object edZone: TEdit
+      Left = 101
+      Top = 121
+      Width = 146
+      Height = 29
+      TabOrder = 2
+      TextHint = '常温 / 冷藏 / 冷冻'
+    end
+    object edAddr: TEdit
+      Left = 101
+      Top = 161
+      Width = 336
+      Height = 29
+      TabOrder = 3
+    end
+    object btnSaveShelf: TButton
+      Left = 18
+      Top = 199
+      Width = 419
+      Height = 36
+      Caption = '保存货架'
+      TabOrder = 4
+      OnClick = btnSaveShelfClick
+    end
+    object edItemCode: TEdit
+      Left = 112
+      Top = 280
+      Width = 325
+      Height = 29
+      TabOrder = 5
+      TextHint = '扫商品条码或输编码'
+    end
+    object edFace: TEdit
+      Left = 74
+      Top = 320
+      Width = 78
+      Height = 29
+      TabOrder = 6
+      Text = '1'
+    end
+    object edMin: TEdit
+      Left = 235
+      Top = 320
+      Width = 78
+      Height = 29
+      TabOrder = 7
+      Text = '10'
+    end
+    object edMax: TEdit
+      Left = 381
+      Top = 320
+      Width = 72
+      Height = 29
+      TabOrder = 8
+      Text = '30'
+    end
+    object btnSaveSlot: TButton
+      Left = 18
+      Top = 361
+      Width = 202
+      Height = 36
+      Caption = '放到当前货架'
+      TabOrder = 9
+      OnClick = btnSaveSlotClick
+    end
+    object btnDelSlot: TButton
+      Left = 235
+      Top = 361
+      Width = 202
+      Height = 36
+      Caption = '撤下货位'
+      TabOrder = 10
+      OnClick = btnDelSlotClick
+    end
+    object memo: TMemo
+      Left = 18
+      Top = 410
+      Width = 419
+      Height = 267
+      Font.Color = clWindowText
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssVertical
+      TabOrder = 11
+    end
+  end
+  object pnlGrid: TPanel
+    Left = 0
+    Top = 72
+    Width = 851
+    Height = 690
+    Align = alClient
+    BevelOuter = bvNone
+    TabOrder = 2
+    object sgSlots: TStringGrid
+      Left = 0
+      Top = 0
+      Width = 851
+      Height = 690
+      Align = alClient
+      ColCount = 7
+      DefaultRowHeight = 27
+      FixedCols = 0
+      RowCount = 2
+      Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect, goColSizing, goRowSelect]
+      TabOrder = 0
+      OnSelectCell = sgSlotsSelectCell
+      ColWidths = (
+        90
+        240
+        70
+        70
+        70
+        80
+        110)
+    end
+  end
+end

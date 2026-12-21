@@ -1,0 +1,108 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{7C3D9E14-5B62-4A8F-B0D1-9E6C2A47F583}</ProjectGuid>
+        <ProjectVersion>20.4</ProjectVersion>
+        <FrameworkType>VCL</FrameworkType>
+        <MainSource>_1287_MRP_Pro.dpr</MainSource>
+        <Base>True</Base>
+        <Config Condition="'$(Config)'==''">Release</Config>
+        <Platform Condition="'$(Platform)'==''">Win32</Platform>
+        <TargetedPlatforms>1</TargetedPlatforms>
+        <AppType>Application</AppType>
+        <ProjectName Condition="'$(ProjectName)'==''">_1287_MRP_Pro</ProjectName>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Config)'=='Base' or '$(Base)'!=''">
+        <Base>true</Base>
+        <DCC_Namespace>System;System.Win;Data;Data.Win;Datasnap;Datasnap.Win;Web;Web.Win;Soap;Xml;Xml.Win;Bde;Vcl;Vcl.Imaging;Vcl.Touch;Vcl.Samples;Vcl.Shell;Winapi</DCC_Namespace>
+        <DCC_ExeOutput>..\Binary</DCC_ExeOutput>
+        <DCC_DcuOutput>..\Temp\dcu\_1287_MRP_Pro</DCC_DcuOutput>
+    </PropertyGroup>
+    <PropertyGroup Condition="('$(Platform)'=='Win32' and '$(Base)'=='true') or '$(Base_Win32)'!=''">
+        <Base_Win32>true</Base_Win32>
+        <CfgParent>Base</CfgParent>
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Config)'=='Release' or '$(Cfg_1)'!=''">
+        <Cfg_1>true</Cfg_1>
+        <CfgParent>Base</CfgParent>
+        <Base>true</Base>
+        <DCC_Optimize>true</DCC_Optimize>
+        <DCC_DebugInformation>0</DCC_DebugInformation>
+        <DCC_LocalDebugSymbols>false</DCC_LocalDebugSymbols>
+        <DCC_SymbolReferenceInfo>0</DCC_SymbolReferenceInfo>
+    </PropertyGroup>
+    <ItemGroup>
+        <DelphiCompile Include="$(MainSource)">
+            <MainSource>MainSource</MainSource>
+        </DelphiCompile>
+        <DCCReference Include="_1287_Core.pas"/>
+        <DCCReference Include="_1287_Ui.pas"/>
+        <DCCReference Include="_1287_Mat.pas">
+            <Form>Mat_Form</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="_1287_Wc.pas">
+            <Form>Wc_Form</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="_1287_Bom.pas">
+            <Form>Bom_Form</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="_1287_Route.pas">
+            <Form>Route_Form</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="_1287_MoNew.pas">
+            <Form>MoNew_Form</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="_1287_MoExec.pas">
+            <Form>MoExec_Form</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="_1287_Plan.pas">
+            <Form>Plan_Form</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="_1287_Doc.pas">
+            <Form>Doc_Form</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="_1287_Cost.pas">
+            <Form>Cost_Form</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="_1287_Rep.pas">
+            <Form>Rep_Form</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="_1287_Qc.pas">
+            <Form>Qc_Form</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="_1287_Sub.pas">
+            <Form>Sub_Form</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="_1287_Trace.pas">
+            <Form>Trace_Form</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="_1287_Board.pas">
+            <Form>Board_Form</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="_1287_Cop.pas">
+            <Form>Cop_Form</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="_1287_Main.pas">
+            <Form>Main_Form</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+    </ItemGroup>
+    <Import Project="$(BDS)\Bin\CodeGear.Delphi.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Delphi.Targets')"/>
+    <Import Project="$(APPDATA)\Embarcadero\$(BDSAPPDATABASEDIR)\$(PRODUCTVERSION)\UserTools.proj" Condition="Exists('$(APPDATA)\Embarcadero\$(BDSAPPDATABASEDIR)\$(PRODUCTVERSION)\UserTools.proj')"/>
+</Project>

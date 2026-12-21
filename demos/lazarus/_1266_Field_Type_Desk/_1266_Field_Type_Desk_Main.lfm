@@ -1,0 +1,222 @@
+object FieldForm: TFieldForm
+  Left = 0
+  Top = 0
+  BorderIcons = [biSystemMenu, biMinimize, biMaximize]
+  Caption = '报价单字段选型台'
+  ClientHeight = 740
+  ClientWidth = 1280
+  Color = clBtnFace
+  Constraints.MinHeight = 700
+  Constraints.MinWidth = 1024
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnResize = FormResize
+  object pnlTop: TPanel
+    Left = 0
+    Top = 0
+    Width = 1280
+    Height = 118
+    Align = alTop
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 24
+      Top = 12
+      Width = 340
+      Height = 34
+      Caption = '一列一列看：它到底存了什么'
+      Font.Color = clWindowText
+      Font.Height = -26
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblPain: TLabel
+      Left = 24
+      Top = 54
+      Width = 1220
+      Height = 26
+      Caption = 
+        '建表时选错类型，三个月后才发现：金额少了分、中文变了问号、NULL 被' +
+        '当成 0、备注被截断。'
+      Font.Color = 3355443
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblRule: TLabel
+      Left = 24
+      Top = 84
+      Width = 1220
+      Height = 26
+      Caption = '这张表把“写进去的”和“读出来的”并排放，哪里对不上，一眼可见。'
+      Font.Color = 6710886
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+  end
+  object pnlButtons: TPanel
+    Left = 0
+    Top = 118
+    Width = 1280
+    Height = 58
+    Align = alTop
+    BevelOuter = bvNone
+    Color = 15790320
+    ParentBackground = False
+    TabOrder = 1
+    object btnBuild: TButton
+      Left = 20
+      Top = 12
+      Width = 168
+      Height = 36
+      Caption = '① 建表并写入样例'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      TabOrder = 0
+      OnClick = On_Build
+    end
+    object btnCompare: TButton
+      Left = 196
+      Top = 12
+      Width = 140
+      Height = 36
+      Caption = '② 类型对照'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      TabOrder = 1
+      OnClick = On_Compare
+    end
+    object btnNull: TButton
+      Left = 344
+      Top = 12
+      Width = 150
+      Height = 36
+      Caption = '③ NULL 三态'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      TabOrder = 2
+      OnClick = On_Null
+    end
+    object btnRefuse: TButton
+      Left = 502
+      Top = 12
+      Width = 150
+      Height = 36
+      Caption = '④ 拒绝实验'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      TabOrder = 3
+      OnClick = On_Refuse
+    end
+    object btnBig: TButton
+      Left = 660
+      Top = 12
+      Width = 168
+      Height = 36
+      Caption = '⑤ 大字段代价'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      TabOrder = 4
+      OnClick = On_Big
+    end
+  end
+  object pnlCard: TPanel
+    Left = 940
+    Top = 176
+    Width = 340
+    Height = 540
+    Align = alRight
+    BevelOuter = bvNone
+    Color = 15335144
+    ParentBackground = False
+    TabOrder = 2
+    object lblVerdict: TLabel
+      Left = 20
+      Top = 18
+      Width = 300
+      Height = 62
+      AutoSize = False
+      Caption = '还没有样例数据'
+      Font.Color = 4227200
+      Font.Height = -21
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      WordWrap = True
+    end
+    object lblSub: TLabel
+      Left = 20
+      Top = 88
+      Width = 300
+      Height = 56
+      AutoSize = False
+      Caption = '点「① 建表并写入样例」。'
+      Font.Color = 6710886
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      WordWrap = True
+    end
+    object mmoDetail: TMemo
+      Left = 20
+      Top = 152
+      Width = 300
+      Height = 360
+      BorderStyle = bsNone
+      Color = 15335144
+      Font.Color = 3355443
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssVertical
+      WordWrap = True
+      TabOrder = 0
+    end
+  end
+  object sgCells: TStringGrid
+    Left = 0
+    Top = 176
+    Width = 940
+    Height = 540
+    Align = alClient
+    ColCount = 6
+    DefaultRowHeight = 26
+    FixedCols = 0
+    RowCount = 2
+    Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect]
+    Font.Height = -16
+    Font.Name = 'Microsoft YaHei UI'
+    ParentFont = False
+    TabOrder = 3
+    OnSelectCell = Grid_Select
+  end
+  object sbStatus: TStatusBar
+    Left = 0
+    Top = 712
+    Width = 1280
+    Height = 28
+    Align = alBottom
+    Panels = <>
+    SimplePanel = True
+  end
+end

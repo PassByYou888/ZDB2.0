@@ -1,0 +1,234 @@
+object CashForm: TCashForm
+  Left = 0
+  Top = 0
+  ClientHeight = 744
+  ClientWidth = 1280
+  Constraints.MinHeight = 700
+  Constraints.MinWidth = 1000
+  Color = clBtnFace
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnResize = FormResize
+  object pnlTop: TPanel
+    Left = 0
+    Top = 0
+    Width = 1280
+    Height = 112
+    Align = alTop
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 16
+      Top = 10
+      Width = 700
+      Height = 34
+      AutoSize = False
+      Caption = 'title'
+      Font.Height = -26
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblPain: TLabel
+      Left = 16
+      Top = 48
+      Width = 1240
+      Height = 24
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = 'pain'
+      Font.Color = 6579300
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblRule: TLabel
+      Left = 16
+      Top = 80
+      Width = 1240
+      Height = 22
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = 'rule'
+      Font.Color = 6579300
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+  end
+  object pnlButtons: TPanel
+    Left = 0
+    Top = 112
+    Width = 1280
+    Height = 58
+    Align = alTop
+    BevelOuter = bvNone
+    Color = 15790320
+    ParentBackground = False
+    TabOrder = 1
+    object btnWrite: TButton
+      Left = 12
+      Top = 10
+      Width = 190
+      Height = 36
+      Caption = 'b1'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 0
+      OnClick = On_Write
+    end
+    object btnReopen: TButton
+      Left = 210
+      Top = 10
+      Width = 190
+      Height = 36
+      Caption = 'b2'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 1
+      OnClick = On_Reopen
+    end
+    object btnTorn: TButton
+      Left = 408
+      Top = 10
+      Width = 190
+      Height = 36
+      Caption = 'b3'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 2
+      OnClick = On_Torn
+    end
+    object btnCorrupt: TButton
+      Left = 606
+      Top = 10
+      Width = 190
+      Height = 36
+      Caption = 'b4'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 3
+      OnClick = On_Corrupt
+    end
+    object btnLock: TButton
+      Left = 804
+      Top = 10
+      Width = 190
+      Height = 36
+      Caption = 'b5'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 4
+      OnClick = On_Lock
+    end
+    object btnFiles: TButton
+      Left = 1002
+      Top = 10
+      Width = 190
+      Height = 36
+      Caption = 'b6'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 5
+      OnClick = On_Files
+    end
+  end
+  object pnlCard: TPanel
+    Left = 880
+    Top = 170
+    Width = 400
+    Height = 546
+    Align = alRight
+    BevelOuter = bvNone
+    Color = 15329769
+    ParentBackground = False
+    TabOrder = 2
+    object lblVerdict: TLabel
+      Left = 18
+      Top = 14
+      Width = 364
+      Height = 84
+      AutoSize = False
+      Caption = 'verdict'
+      Font.Height = -21
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      WordWrap = True
+    end
+    object lblSub: TLabel
+      Left = 18
+      Top = 102
+      Width = 364
+      Height = 56
+      AutoSize = False
+      Caption = 'sub'
+      Font.Color = 4210752
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      WordWrap = True
+    end
+    object mmoOut: TMemo
+      Left = 16
+      Top = 168
+      Width = 368
+      Height = 364
+      Anchors = [akLeft, akTop, akRight, akBottom]
+      Font.Height = -16
+      Font.Name = 'Consolas'
+      Font.Style = []
+      ParentFont = False
+      ScrollBars = ssBoth
+      TabOrder = 0
+      WordWrap = False
+    end
+  end
+  object sgCells: TStringGrid
+    Left = 0
+    Top = 170
+    Width = 880
+    Height = 546
+    Align = alClient
+    ColCount = 6
+    DefaultRowHeight = 28
+    FixedCols = 0
+    RowCount = 2
+    Font.Height = -16
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = []
+    ParentFont = False
+    TabOrder = 3
+    OnSelectCell = Grid_Select
+  end
+  object sbStatus: TStatusBar
+    Left = 0
+    Top = 716
+    Width = 1280
+    Height = 28
+    Align = alBottom
+    Panels = <>
+    SimplePanel = True
+  end
+end

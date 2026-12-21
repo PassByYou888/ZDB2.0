@@ -1,0 +1,661 @@
+object Main_Form: TMain_Form
+  Left = 0
+  Top = 0
+  Caption = '生产制造管理系统'
+  ClientHeight = 924
+  ClientWidth = 1276
+  Color = clWhite
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = '微软雅黑'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnShow = FormShow
+  OnActivate = FormActivate
+  object pnlSide: TPanel
+    Left = 0
+    Top = 0
+    Width = 231
+    Height = 933
+    Align = alLeft
+    BevelOuter = bvNone
+    Color = 4536879
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object lblBrand: TLabel
+      Left = 20
+      Top = 18
+      Width = 198
+      Height = 33
+      Caption = '生产制造'
+      Font.Color = clWhite
+      Font.Height = -22
+      Font.Name = '微软雅黑'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblBrandSub: TLabel
+      Left = 20
+      Top = 55
+      Width = 198
+      Height = 29
+      Caption = '计划 · 执行 · 成本'
+      Font.Color = 10921638
+      Font.Height = -16
+      Font.Name = '微软雅黑'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblSec1: TLabel
+      Left = 20
+      Top = 92
+      Width = 198
+      Height = 29
+      Caption = '计划'
+      Font.Color = 10140604
+      Font.Height = -16
+      Font.Name = '微软雅黑'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblSec2: TLabel
+      Left = 20
+      Top = 202
+      Width = 198
+      Height = 29
+      Caption = '执行与分析'
+      Font.Color = 10140604
+      Font.Height = -16
+      Font.Name = '微软雅黑'
+      Font.Style = []
+      ParentFont = False
+    end
+    object btnSub: TButton
+      Left = 13
+      Top = 343
+      Width = 205
+      Height = 35
+      Caption = '委外加工'
+      Font.Height = -16
+      Font.Name = '微软雅黑'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 12
+      OnClick = btnSubClick
+    end
+    object lblSec3: TLabel
+      Left = 20
+      Top = 392
+      Width = 198
+      Height = 29
+      Caption = '基础档案'
+      Font.Color = 10140604
+      Font.Height = -16
+      Font.Name = '微软雅黑'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblSec4: TLabel
+      Left = 20
+      Top = 620
+      Width = 198
+      Height = 29
+      Caption = '查询'
+      Font.Color = 10140604
+      Font.Height = -16
+      Font.Name = '微软雅黑'
+      Font.Style = []
+      ParentFont = False
+    end
+    object btnNew: TButton
+      Left = 13
+      Top = 114
+      Width = 205
+      Height = 35
+      Caption = '生产订单录入'
+      Font.Height = -16
+      Font.Name = '微软雅黑'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 0
+      OnClick = btnNewClick
+    end
+    object btnPlan: TButton
+      Left = 13
+      Top = 154
+      Width = 205
+      Height = 35
+      Caption = 'MRP 运算台'
+      Font.Height = -16
+      Font.Name = '微软雅黑'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 1
+      OnClick = btnPlanClick
+    end
+    object btnExec: TButton
+      Left = 13
+      Top = 224
+      Width = 205
+      Height = 35
+      Caption = '订单执行台'
+      Font.Height = -16
+      Font.Name = '微软雅黑'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 2
+      OnClick = btnExecClick
+    end
+    object btnCost: TButton
+      Left = 13
+      Top = 264
+      Width = 205
+      Height = 35
+      Caption = '成本核算台'
+      Font.Height = -16
+      Font.Name = '微软雅黑'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 3
+      OnClick = btnCostClick
+    end
+    object btnRep: TButton
+      Left = 13
+      Top = 304
+      Width = 205
+      Height = 35
+      Caption = '报表中心'
+      Font.Height = -16
+      Font.Name = '微软雅黑'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 4
+      OnClick = btnRepClick
+    end
+    object btnMat: TButton
+      Left = 13
+      Top = 414
+      Width = 205
+      Height = 35
+      Caption = '物料档案'
+      Font.Height = -16
+      Font.Name = '微软雅黑'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 5
+      OnClick = btnMatClick
+    end
+    object btnBom: TButton
+      Left = 13
+      Top = 453
+      Width = 205
+      Height = 35
+      Caption = 'BOM 维护'
+      Font.Height = -16
+      Font.Name = '微软雅黑'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 6
+      OnClick = btnBomClick
+    end
+    object btnRoute: TButton
+      Left = 13
+      Top = 493
+      Width = 205
+      Height = 35
+      Caption = '工艺路线'
+      Font.Height = -16
+      Font.Name = '微软雅黑'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 7
+      OnClick = btnRouteClick
+    end
+    object btnWc: TButton
+      Left = 13
+      Top = 532
+      Width = 205
+      Height = 35
+      Caption = '工作中心'
+      Font.Height = -16
+      Font.Name = '微软雅黑'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 8
+      OnClick = btnWcClick
+    end
+    object btnQc: TButton
+      Left = 13
+      Top = 572
+      Width = 205
+      Height = 35
+      Caption = '质量检验'
+      Font.Height = -16
+      Font.Name = '微软雅黑'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 9
+      OnClick = btnQcClick
+    end
+    object btnDoc: TButton
+      Left = 13
+      Top = 642
+      Width = 205
+      Height = 35
+      Caption = '单据中心'
+      Font.Height = -16
+      Font.Name = '微软雅黑'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 10
+      OnClick = btnDocClick
+    end
+    object btnTrace: TButton
+      Left = 13
+      Top = 682
+      Width = 205
+      Height = 35
+      Caption = '批次追溯'
+      Font.Height = -16
+      Font.Name = '微软雅黑'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 13
+      OnClick = btnTraceClick
+    end
+    object btnBoard: TButton
+      Left = 13
+      Top = 722
+      Width = 205
+      Height = 35
+      Caption = '车间看板'
+      Font.Height = -16
+      Font.Name = '微软雅黑'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 14
+      OnClick = btnBoardClick
+    end
+    object btnCop: TButton
+      Left = 13
+      Top = 761
+      Width = 205
+      Height = 35
+      Caption = '副产物台'
+      Font.Height = -16
+      Font.Name = '微软雅黑'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 15
+      OnClick = btnCopClick
+    end
+    object btnSeed: TButton
+      Left = 13
+      Top = 801
+      Width = 205
+      Height = 37
+      Caption = '生成演示数据'
+      Font.Height = -16
+      Font.Name = '微软雅黑'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 12
+      OnClick = btnSeedClick
+    end
+    object btnRefresh: TButton
+      Left = 13
+      Top = 843
+      Width = 205
+      Height = 37
+      Caption = '刷新数据'
+      Font.Height = -16
+      Font.Name = '微软雅黑'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 11
+      OnClick = btnRefreshClick
+    end
+  end
+  object lblStatus: TLabel
+    WordWrap = True
+    Left = 0
+    Top = 933
+    Width = 1276
+    Height = 31
+    Align = alBottom
+    BorderSpacing.Left = 12
+    BorderSpacing.Top = 5
+    BorderSpacing.Right = 12
+    BorderSpacing.Bottom = 5
+    AutoSize = False
+    Caption = '状态'
+    Color = 16448250
+    Font.Color = 6316128
+    Font.Height = -16
+    Font.Name = '微软雅黑'
+    Font.Style = []
+    ParentColor = False
+    ParentFont = False
+    Layout = tlCenter
+  end
+  object pnlMain: TPanel
+    Left = 231
+    Top = 0
+    Width = 1045
+    Height = 933
+    Align = alClient
+    BevelOuter = bvNone
+    TabOrder = 2
+    object pnlKpi: TPanel
+      Left = 0
+      Top = 0
+      Width = 1045
+      Height = 130
+      Align = alTop
+      BevelOuter = bvNone
+      Color = 15921906
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 0
+      object pnlK1: TPanel
+        Left = 13
+        Top = 15
+        Width = 154
+        Height = 99
+        BevelOuter = bvNone
+        Color = clWhite
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 0
+        object lblK1Cap: TLabel
+          Left = 13
+          Top = 9
+          Width = 121
+          Height = 29
+          Caption = '待下达草稿'
+          Font.Color = 8421504
+          Font.Height = -16
+          Font.Name = '微软雅黑'
+          Font.Style = []
+          ParentFont = False
+        end
+        object lblK1Val: TLabel
+          Left = 13
+          Top = 35
+          Width = 128
+          Height = 31
+          Caption = '0'
+          Font.Color = 3815994
+          Font.Height = -24
+          Font.Name = '微软雅黑'
+          Font.Style = [fsBold]
+          ParentFont = False
+        end
+      end
+      object pnlK2: TPanel
+        Left = 180
+        Top = 15
+        Width = 154
+        Height = 99
+        BevelOuter = bvNone
+        Color = clWhite
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 1
+        object lblK2Cap: TLabel
+          Left = 13
+          Top = 9
+          Width = 121
+          Height = 29
+          Caption = '在制订单'
+          Font.Color = 8421504
+          Font.Height = -16
+          Font.Name = '微软雅黑'
+          Font.Style = []
+          ParentFont = False
+        end
+        object lblK2Val: TLabel
+          Left = 13
+          Top = 35
+          Width = 128
+          Height = 31
+          Caption = '0'
+          Font.Color = 3815994
+          Font.Height = -24
+          Font.Name = '微软雅黑'
+          Font.Style = [fsBold]
+          ParentFont = False
+        end
+      end
+      object pnlK3: TPanel
+        Left = 348
+        Top = 15
+        Width = 154
+        Height = 99
+        BevelOuter = bvNone
+        Color = clWhite
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 2
+        object lblK3Cap: TLabel
+          Left = 13
+          Top = 9
+          Width = 121
+          Height = 29
+          Caption = '逾期未完工'
+          Font.Color = 8421504
+          Font.Height = -16
+          Font.Name = '微软雅黑'
+          Font.Style = []
+          ParentFont = False
+        end
+        object lblK3Val: TLabel
+          Left = 13
+          Top = 35
+          Width = 128
+          Height = 31
+          Caption = '0'
+          Font.Color = 3815994
+          Font.Height = -24
+          Font.Name = '微软雅黑'
+          Font.Style = [fsBold]
+          ParentFont = False
+        end
+      end
+      object pnlK4: TPanel
+        Left = 515
+        Top = 15
+        Width = 154
+        Height = 99
+        BevelOuter = bvNone
+        Color = clWhite
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 3
+        object lblK4Cap: TLabel
+          Left = 13
+          Top = 9
+          Width = 121
+          Height = 29
+          Caption = '已完工入库'
+          Font.Color = 8421504
+          Font.Height = -16
+          Font.Name = '微软雅黑'
+          Font.Style = []
+          ParentFont = False
+        end
+        object lblK4Val: TLabel
+          Left = 13
+          Top = 35
+          Width = 128
+          Height = 31
+          Caption = '0'
+          Font.Color = 3815994
+          Font.Height = -24
+          Font.Name = '微软雅黑'
+          Font.Style = [fsBold]
+          ParentFont = False
+        end
+      end
+      object pnlK5: TPanel
+        Left = 682
+        Top = 15
+        Width = 154
+        Height = 99
+        BevelOuter = bvNone
+        Color = clWhite
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 4
+        object lblK5Cap: TLabel
+          Left = 13
+          Top = 9
+          Width = 121
+          Height = 29
+          Caption = '在制齐套率'
+          Font.Color = 8421504
+          Font.Height = -16
+          Font.Name = '微软雅黑'
+          Font.Style = []
+          ParentFont = False
+        end
+        object lblK5Val: TLabel
+          Left = 13
+          Top = 35
+          Width = 128
+          Height = 31
+          Caption = '100%'
+          Font.Color = 3815994
+          Font.Height = -24
+          Font.Name = '微软雅黑'
+          Font.Style = [fsBold]
+          ParentFont = False
+        end
+      end
+      object pnlK6: TPanel
+        Left = 849
+        Top = 15
+        Width = 174
+        Height = 99
+        BevelOuter = bvNone
+        Color = clWhite
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 5
+        object lblK6Cap: TLabel
+          Left = 13
+          Top = 9
+          Width = 143
+          Height = 29
+          Caption = '成品库存金额'
+          Font.Color = 8421504
+          Font.Height = -16
+          Font.Name = '微软雅黑'
+          Font.Style = []
+          ParentFont = False
+        end
+        object lblK6Val: TLabel
+          Left = 13
+          Top = 35
+          Width = 147
+          Height = 31
+          Caption = '0.00'
+          Font.Color = 2050766
+          Font.Height = -18
+          Font.Name = '微软雅黑'
+          Font.Style = [fsBold]
+          ParentFont = False
+        end
+      end
+    end
+    object pnlOrders: TPanel
+      Left = 0
+      Top = 130
+      Width = 594
+      Height = 609
+      Align = alLeft
+      BevelOuter = bvNone
+      BorderWidth = 14
+      TabOrder = 1
+      object lblOrdersCap: TLabel
+        Left = 15
+        Top = 15
+        Width = 563
+        Height = 29
+        Align = alTop
+        Caption = '订单看板'
+        Font.Color = 3815994
+        Font.Height = -17
+        Font.Name = '微软雅黑'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Layout = tlCenter
+      end
+      object sgOrders: TStringGrid
+        Left = 15
+        Top = 40
+        Width = 563
+        Height = 554
+        Align = alClient
+        ColCount = 6
+        DefaultRowHeight = 33
+        FixedCols = 0
+        RowCount = 2
+        Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect, goColSizing, goRowSelect]
+        TabOrder = 0
+        ColWidths = (
+          165
+          119
+          64
+          64
+          68
+          97)
+      end
+    end
+    object pnlShort: TPanel
+      Left = 594
+      Top = 130
+      Width = 451
+      Height = 609
+      Align = alClient
+      BevelOuter = bvNone
+      BorderWidth = 14
+      TabOrder = 2
+      object lblShortCap: TLabel
+        Left = 15
+        Top = 15
+        Width = 420
+        Height = 29
+        Align = alTop
+        Caption = '缺料预警'
+        Font.Color = 3815994
+        Font.Height = -17
+        Font.Name = '微软雅黑'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Layout = tlCenter
+      end
+      object sgShort: TStringGrid
+        Left = 15
+        Top = 40
+        Width = 420
+        Height = 554
+        Align = alClient
+        ColCount = 3
+        DefaultRowHeight = 33
+        FixedCols = 0
+        RowCount = 2
+        Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect, goColSizing, goRowSelect]
+        TabOrder = 0
+        ColWidths = (
+          121
+          77
+          121)
+      end
+    end
+  end
+end

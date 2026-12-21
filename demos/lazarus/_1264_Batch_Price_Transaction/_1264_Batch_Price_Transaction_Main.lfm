@@ -1,0 +1,237 @@
+object PriceForm: TPriceForm
+  Left = 0
+  Top = 0
+  Caption = '批量改价：全对才生效'
+  ClientHeight = 720
+  ClientWidth = 1020
+  Color = clBtnFace
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  Constraints.MinHeight = 700
+  Constraints.MinWidth = 1000
+  OnCreate = FormCreate
+  OnClose = FormClose
+  OnResize = FormResize
+  object pnlTop: TPanel
+    Left = 0
+    Top = 0
+    Width = 1020
+    Height = 122
+    Align = alTop
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 24
+      Top = 14
+      Width = 300
+      Height = 34
+      Caption = '批量改价：全对才生效'
+      Font.Height = -26
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblPain: TLabel
+      Left = 24
+      Top = 58
+      Width = 960
+      Height = 24
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '四十行改价里混进三行脏数据：跑一半停下，谁也说不清哪些价改了、哪些没改。'
+      Font.Color = clGray
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object lblRule: TLabel
+      Left = 24
+      Top = 88
+      Width = 960
+      Height = 22
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '怎么用：① 准备商品与清单　② 整批提交（遇到坏行整体回滚）　③ 跳过坏行提交（好的先生效）。'
+      Font.Color = clNavy
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+  end
+  object pnlButtons: TPanel
+    Left = 0
+    Top = 122
+    Width = 1020
+    Height = 62
+    Align = alTop
+    BevelOuter = bvNone
+    TabOrder = 1
+    object btnSeed: TButton
+      Left = 24
+      Top = 10
+      Width = 180
+      Height = 38
+      Caption = '① 准备商品与清单'
+      TabOrder = 0
+      OnClick = On_Seed
+    end
+    object btnStrict: TButton
+      Left = 216
+      Top = 10
+      Width = 196
+      Height = 38
+      Caption = '② 整批提交（全对才生效）'
+      TabOrder = 1
+      OnClick = On_Strict
+    end
+    object btnLoose: TButton
+      Left = 424
+      Top = 10
+      Width = 190
+      Height = 38
+      Caption = '③ 跳过坏行提交'
+      Default = True
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 2
+      OnClick = On_Loose
+    end
+    object lblHint: TLabel
+      Left = 628
+      Top = 18
+      Width = 380
+      Height = 22
+      Anchors = [akTop, akRight]
+      AutoSize = False
+      Caption = '一个事务包住整批：坏行一出现，前面写的全部撤销。'
+      Font.Color = clGray
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+  end
+  object sbStatus: TStatusBar
+    Left = 0
+    Top = 692
+    Width = 1020
+    Height = 28
+    Align = alBottom
+    Panels = <>
+    SimplePanel = True
+  end
+  object pnlCard: TPanel
+    Left = 652
+    Top = 192
+    Width = 352
+    Height = 492
+    Align = alRight
+    BevelOuter = bvNone
+    BorderSpacing.Around = 8
+    Color = 15328744
+    ParentBackground = False
+    TabOrder = 2
+    object lblVerdict: TLabel
+      Left = 18
+      Top = 18
+      Width = 316
+      Height = 66
+      Align = alTop
+      AutoSize = False
+      Caption = '等待操作'
+      Font.Color = 4210688
+      Font.Height = -24
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Layout = tlCenter
+      WordWrap = True
+    end
+    object lblSub: TLabel
+      Left = 18
+      Top = 96
+      Width = 316
+      Height = 72
+      Align = alTop
+      AutoSize = False
+      Caption = '点「① 准备商品与改价清单」。'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      WordWrap = True
+    end
+    object mmoDetail: TMemo
+      Left = 26
+      Top = 176
+      Width = 316
+      Height = 306
+      Align = alClient
+      BorderSpacing.Around = 8
+      BorderStyle = bsNone
+      Font.Color = 4210752
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssVertical
+      TabOrder = 0
+    end
+  end
+  object sgRows: TStringGrid
+    Left = 20
+    Top = 200
+    Width = 628
+    Height = 476
+    Align = alClient
+    BorderSpacing.Around = 8
+    ColCount = 6
+    ColWidths = (
+      52
+      96
+      150
+      84
+      84
+      150)
+    DefaultRowHeight = 24
+    FixedCols = 0
+    RowCount = 2
+    Font.Height = -16
+    Font.Name = 'Microsoft YaHei UI'
+    ParentFont = False
+    Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goColSizing, goRangeSelect, goRowSelect]
+    TabOrder = 3
+  end
+  object pnlEmpty: TPanel
+    Left = 20
+    Top = 200
+    Width = 628
+    Height = 476
+    Align = alClient
+    BevelOuter = bvNone
+    BorderSpacing.Around = 8
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 4
+    object lblEmpty: TLabel
+      Left = 0
+      Top = 0
+      Width = 628
+      Height = 476
+      Align = alClient
+      Alignment = taCenter
+      AutoSize = False
+      Caption = '还没有商品，点「① 准备商品与改价清单」'
+      Font.Color = 8421504
+      Font.Height = -21
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Layout = tlCenter
+      WordWrap = True
+    end
+  end
+end

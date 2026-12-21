@@ -1,0 +1,591 @@
+object Pos_Form: TPos_Form
+  Left = 0
+  Top = 0
+  Caption = '收银台'
+  ClientHeight = 851
+  ClientWidth = 1322
+  Color = clWhite
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnKeyDown = FormKeyDown
+  OnShow = FormShow
+  object pnlTop: TPanel
+    Left = 0
+    Top = 0
+    Width = 1322
+    Height = 72
+    Align = alTop
+    BevelOuter = bvNone
+    Color = 15921906
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 20
+      Top = 18
+      Width = 90
+      Height = 27
+      Caption = '收银台'
+      Font.Color = 3815994
+      Font.Height = -19
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblScan: TLabel
+      Left = 146
+      Top = 25
+      Width = 67
+      Height = 19
+      Caption = '条码/编码'
+    end
+    object lblQty: TLabel
+      Left = 452
+      Top = 25
+      Width = 34
+      Height = 19
+      Caption = '数量'
+    end
+    object lblHint: TLabel
+      Left = 773
+      Top = 16
+      Width = 526
+      Height = 40
+      AutoSize = False
+      Caption = '扫码或输编码后回车加入购物车；会员先刷会员卡；F9 结算。'
+      Font.Color = 8421504
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      WordWrap = True
+    end
+    object edScan: TEdit
+      Left = 220
+      Top = 20
+      Width = 224
+      Height = 29
+      TabOrder = 0
+      TextHint = '条码或商品编码'
+      OnKeyDown = edScanKeyDown
+    end
+    object edQty: TEdit
+      Left = 493
+      Top = 20
+      Width = 67
+      Height = 29
+      TabOrder = 1
+      Text = '1'
+    end
+    object btnAdd: TButton
+      Left = 573
+      Top = 19
+      Width = 134
+      Height = 31
+      Caption = '加入（回车）'
+      TabOrder = 2
+      OnClick = btnAddClick
+    end
+  end
+  object pnlStatus: TPanel
+    Left = 0
+    Top = 818
+    Width = 1322
+    Height = 34
+    Align = alBottom
+    BevelOuter = bvNone
+    Color = 16448250
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 1
+    object lblStatus: TLabel
+      Left = 0
+      Top = 0
+      Width = 1322
+      Height = 34
+      Align = alClient
+      AutoSize = False
+      Caption = '  就绪'
+      Font.Color = 6316128
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      Layout = tlCenter
+    end
+  end
+  object pnlBody: TPanel
+    Left = 0
+    Top = 72
+    Width = 1322
+    Height = 746
+    Align = alClient
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 2
+    object pnlRight: TPanel
+      Left = 907
+      Top = 0
+      Width = 414
+      Height = 746
+      Align = alRight
+      BevelOuter = bvNone
+      Color = 16448250
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 2
+      object lblCardCap: TLabel
+        Left = 18
+        Top = 16
+        Width = 67
+        Height = 19
+        Caption = '会员卡'
+      end
+      object lblMember: TLabel
+        Left = 18
+        Top = 47
+        Width = 379
+        Height = 38
+        AutoSize = False
+        Caption = '散客（未刷会员卡）'
+        Font.Color = 3815994
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        Font.Style = []
+        ParentFont = False
+        WordWrap = True
+      end
+      object lblPayCap: TLabel
+        Left = 18
+        Top = 108
+        Width = 45
+        Height = 19
+        Caption = '应收'
+      end
+      object lblPay: TLabel
+        Left = 74
+        Top = 92
+        Width = 323
+        Height = 45
+        AutoSize = False
+        Caption = '0.00'
+        Font.Color = 3815994
+        Font.Height = -28
+        Font.Name = 'Microsoft YaHei UI'
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object lblSub: TLabel
+        Left = 18
+        Top = 141
+        Width = 379
+        Height = 20
+        Caption = '小计 0.00'
+        Font.Color = 6316128
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        Font.Style = []
+        ParentFont = False
+      end
+      object lblOff: TLabel
+        Left = 18
+        Top = 166
+        Width = 379
+        Height = 20
+        Caption = '整单优惠 -0.00'
+        Font.Color = 6316128
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        Font.Style = []
+        ParentFont = False
+      end
+      object lblTenderCap: TLabel
+        Left = 18
+        Top = 197
+        Width = 67
+        Height = 19
+        Caption = '付款方式'
+      end
+      object lblAmtCap: TLabel
+        Left = 235
+        Top = 197
+        Width = 34
+        Height = 19
+        Caption = '金额'
+      end
+      object lblChangeCap: TLabel
+        Left = 18
+        Top = 349
+        Width = 45
+        Height = 19
+        Caption = '找零'
+      end
+      object lblChange: TLabel
+        Left = 74
+        Top = 343
+        Width = 323
+        Height = 29
+        AutoSize = False
+        Caption = '0.00'
+        Font.Color = 3815994
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object lblShift: TLabel
+        Left = 18
+        Top = 616
+        Width = 379
+        Height = 38
+        AutoSize = False
+        Caption = '班次：未开班'
+        Font.Color = 6316128
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        Font.Style = []
+        ParentFont = False
+        WordWrap = True
+      end
+      object lblFloatCap: TLabel
+        Left = 18
+        Top = 663
+        Width = 56
+        Height = 19
+        Caption = '备用金'
+      end
+      object lblCashCap: TLabel
+        Left = 18
+        Top = 697
+        Width = 56
+        Height = 19
+        Caption = '点钞'
+      end
+      object edCard: TEdit
+        Left = 85
+        Top = 11
+        Width = 190
+        Height = 29
+        TabOrder = 0
+        TextHint = '刷会员卡或输卡号'
+        OnKeyDown = edCardKeyDown
+      end
+      object btnWalkin: TButton
+        Left = 284
+        Top = 10
+        Width = 112
+        Height = 31
+        Caption = '改散客'
+        TabOrder = 1
+        OnClick = btnWalkinClick
+      end
+      object cbMethod: TComboBox
+        Left = 94
+        Top = 193
+        Width = 130
+        Height = 28
+        Style = csDropDownList
+        TabOrder = 2
+      end
+      object edAmount: TEdit
+        Left = 276
+        Top = 193
+        Width = 74
+        Height = 29
+        TabOrder = 3
+        OnKeyDown = edAmountKeyDown
+      end
+      object btnAddPay: TButton
+        Left = 356
+        Top = 190
+        Width = 40
+        Height = 31
+        Caption = '记'
+        TabOrder = 4
+        OnClick = btnAddPayClick
+      end
+      object sgPays: TStringGrid
+        Left = 18
+        Top = 226
+        Width = 379
+        Height = 108
+        ColCount = 3
+        DefaultRowHeight = 25
+        FixedCols = 0
+        RowCount = 2
+        Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect, goColSizing, goRowSelect]
+        TabOrder = 5
+        ColWidths = (
+          110
+          110
+          110)
+      end
+      object btnPay: TButton
+        Left = 18
+        Top = 374
+        Width = 179
+        Height = 45
+        Caption = '结算 F9'
+        Font.Color = clWindowText
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        Font.Style = [fsBold]
+        ParentFont = False
+        TabOrder = 6
+        OnClick = btnPayClick
+      end
+      object btnQuick: TButton
+        Left = 208
+        Top = 374
+        Width = 188
+        Height = 45
+        Caption = '现金一次付清'
+        TabOrder = 7
+        OnClick = btnQuickClick
+      end
+      object btnPark: TButton
+        Left = 18
+        Top = 426
+        Width = 179
+        Height = 34
+        Caption = '挂单'
+        TabOrder = 8
+        OnClick = btnParkClick
+      end
+      object btnVoid: TButton
+        Left = 208
+        Top = 426
+        Width = 188
+        Height = 34
+        Caption = '退货（按单号）'
+        TabOrder = 9
+        OnClick = btnVoidClick
+      end
+      object edVoidNo: TEdit
+        Left = 18
+        Top = 466
+        Width = 379
+        Height = 29
+        TabOrder = 10
+        TextHint = '退货单号：填原小票号再点上面的「退货」'
+      end
+      object memoReceipt: TMemo
+        Left = 18
+        Top = 504
+        Width = 379
+        Height = 103
+        Font.Color = clWindowText
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        Font.Style = []
+        ParentFont = False
+        ReadOnly = True
+        ScrollBars = ssVertical
+        TabOrder = 11
+      end
+      object edFloat: TEdit
+        Left = 83
+        Top = 659
+        Width = 78
+        Height = 29
+        TabOrder = 12
+        Text = '0'
+      end
+      object btnOpenShift: TButton
+        Left = 172
+        Top = 656
+        Width = 78
+        Height = 31
+        Caption = '开班'
+        TabOrder = 13
+        OnClick = btnOpenShiftClick
+      end
+      object edCash: TEdit
+        Left = 83
+        Top = 692
+        Width = 78
+        Height = 29
+        TabOrder = 14
+        Text = '0'
+      end
+      object btnCloseShift: TButton
+        Left = 172
+        Top = 690
+        Width = 224
+        Height = 31
+        Caption = '交班并核对钱箱'
+        TabOrder = 15
+        OnClick = btnCloseShiftClick
+      end
+    end
+    object pnlLeft: TPanel
+      Left = 0
+      Top = 0
+      Width = 907
+      Height = 560
+      Align = alClient
+      BevelOuter = bvNone
+      TabOrder = 0
+      object pnlCartTop: TPanel
+        Left = 0
+        Top = 72
+        Width = 907
+        Height = 52
+        Align = alTop
+        BevelOuter = bvNone
+        Color = 16448250
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 3
+        object btnPlus: TButton
+          Left = 13
+          Top = 10
+          Width = 101
+          Height = 31
+          Caption = '数量 +1'
+          TabOrder = 0
+          OnClick = btnPlusClick
+        end
+        object btnMinus: TButton
+          Left = 121
+          Top = 10
+          Width = 101
+          Height = 31
+          Caption = '数量 -1'
+          TabOrder = 1
+          OnClick = btnMinusClick
+        end
+        object edSetQty: TEdit
+          Left = 237
+          Top = 11
+          Width = 74
+          Height = 29
+          TabOrder = 2
+          TextHint = '新数量'
+        end
+        object btnSetQty: TButton
+          Left = 318
+          Top = 10
+          Width = 81
+          Height = 31
+          Caption = '改为'
+          TabOrder = 3
+          OnClick = btnSetQtyClick
+        end
+        object btnDelRow: TButton
+          Left = 410
+          Top = 10
+          Width = 101
+          Height = 31
+          Caption = '删除行'
+          TabOrder = 4
+          OnClick = btnDelRowClick
+        end
+        object btnClear: TButton
+          Left = 517
+          Top = 10
+          Width = 101
+          Height = 31
+          Caption = '清空'
+          TabOrder = 5
+          OnClick = btnClearClick
+        end
+      end
+      object pnlParked: TPanel
+        Left = 0
+        Top = 578
+        Width = 907
+        Height = 168
+        Align = alBottom
+        BevelOuter = bvNone
+        Color = 16448250
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 4
+        object lblParkCap: TLabel
+          Left = 16
+          Top = 7
+          Width = 269
+          Height = 20
+          Caption = '挂单区（0 单等待取回）'
+          Font.Color = 3815994
+          Font.Height = -16
+          Font.Name = 'Microsoft YaHei UI'
+          Font.Style = []
+          ParentFont = False
+        end
+        object sgParks: TStringGrid
+          Left = 16
+          Top = 31
+          Width = 706
+          Height = 125
+          ColCount = 3
+          DefaultRowHeight = 25
+          FixedCols = 0
+          RowCount = 2
+          Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect, goColSizing, goRowSelect]
+          TabOrder = 0
+          ColWidths = (
+            200
+            200
+            200)
+        end
+        object btnTake: TButton
+          Left = 735
+          Top = 31
+          Width = 146
+          Height = 34
+          Caption = '取单'
+          TabOrder = 1
+          OnClick = btnTakeClick
+        end
+        object btnDropPark: TButton
+          Left = 735
+          Top = 74
+          Width = 146
+          Height = 34
+          Caption = '作废挂单'
+          TabOrder = 2
+          OnClick = btnDropParkClick
+        end
+      end
+      object pnlCart: TPanel
+        Left = 0
+        Top = 52
+        Width = 907
+        Height = 526
+        Align = alClient
+        BevelOuter = bvNone
+        TabOrder = 5
+        object sgCart: TStringGrid
+          Left = 0
+          Top = 0
+          Width = 907
+          Height = 526
+          Align = alClient
+          ColCount = 6
+          DefaultRowHeight = 27
+          FixedCols = 0
+          RowCount = 2
+          Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect, goColSizing, goRowSelect]
+          TabOrder = 0
+          OnSelectCell = sgCartSelectCell
+          ColWidths = (
+            50
+            220
+            140
+            70
+            80
+            160)
+        end
+      end
+    end
+  end
+end

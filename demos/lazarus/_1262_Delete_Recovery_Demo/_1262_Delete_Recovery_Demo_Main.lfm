@@ -1,0 +1,229 @@
+object RecoverForm: TRecoverForm
+  Left = 0
+  Top = 0
+  Caption = '误删还原'
+  ClientHeight = 720
+  ClientWidth = 1020
+  Color = clBtnFace
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  Constraints.MinHeight = 700
+  Constraints.MinWidth = 1028
+  OnCreate = FormCreate
+  OnClose = FormClose
+  OnResize = FormResize
+  object pnlTop: TPanel
+    Left = 0
+    Top = 0
+    Width = 1020
+    Height = 122
+    Align = alTop
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 24
+      Top = 14
+      Width = 300
+      Height = 34
+      Caption = '误删还原'
+      Font.Height = -26
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblPain: TLabel
+      Left = 24
+      Top = 58
+      Width = 960
+      Height = 24
+      AutoSize = False
+      Caption = 'WHERE 写错就会把一千行删光。每次删除前自动留一份快照，一条命令就能拿回来。'
+      Font.Color = clGray
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object lblSteps: TLabel
+      Left = 24
+      Top = 88
+      Width = 960
+      Height = 22
+      AutoSize = False
+      Caption = '怎么用：① 准备 1000 条订单　② 模拟误删　③ 还原到删除前；再点一次还原，看看它不会重复写入。'
+      Font.Color = clNavy
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+  end
+  object pnlButtons: TPanel
+    Left = 0
+    Top = 122
+    Width = 1020
+    Height = 62
+    Align = alTop
+    BevelOuter = bvNone
+    TabOrder = 1
+    object btnSeed: TButton
+      Left = 24
+      Top = 10
+      Width = 170
+      Height = 38
+      Caption = '① 准备 1000 条订单'
+      TabOrder = 0
+      OnClick = On_Seed
+    end
+    object btnDelete: TButton
+      Left = 206
+      Top = 10
+      Width = 210
+      Height = 38
+      Caption = '② 模拟误删（WHERE 写错）'
+      TabOrder = 1
+      OnClick = On_Delete
+    end
+    object btnRestore: TButton
+      Left = 428
+      Top = 10
+      Width = 190
+      Height = 38
+      Caption = '③ 还原到删除前'
+      Default = True
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 2
+      OnClick = On_Restore
+    end
+    object lblHint: TLabel
+      Left = 634
+      Top = 18
+      Width = 360
+      Height = 22
+      Anchors = [akTop, akRight]
+      AutoSize = False
+      Caption = '表里的行数就是结论，下面的列表是证据。'
+      Font.Color = clGray
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+  end
+  object sbStatus: TStatusBar
+    Left = 0
+    Top = 692
+    Width = 1020
+    Height = 28
+    Align = alBottom
+    Panels = <>
+    SimplePanel = True
+  end
+  object pnlCard: TPanel
+    Left = 652
+    Top = 192
+    Width = 352
+    Height = 492
+    Align = alRight
+    BevelOuter = bvNone
+    BorderSpacing.Around = 8
+    Color = 15328744
+    ParentBackground = False
+    TabOrder = 2
+    object lblVerdict: TLabel
+      Left = 18
+      Top = 18
+      Width = 316
+      Height = 72
+      Align = alTop
+      Alignment = taLeftJustify
+      AutoSize = False
+      Caption = '等待操作'
+      Font.Color = 4210688
+      Font.Height = -26
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Layout = tlCenter
+      WordWrap = True
+    end
+    object lblSub: TLabel
+      Left = 18
+      Top = 102
+      Width = 316
+      Height = 80
+      Align = alTop
+      AutoSize = False
+      Caption = '先点“准备 1000 条订单”，再造一次误删。'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      WordWrap = True
+    end
+    object mmoEvidence: TMemo
+      Left = 18
+      Top = 190
+      Width = 316
+      Height = 284
+      Align = alClient
+      BorderSpacing.Around = 8
+      BorderStyle = bsNone
+      Font.Color = 4210752
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssVertical
+      TabOrder = 0
+    end
+  end
+  object sgRows: TStringGrid
+    Left = 12
+    Top = 196
+    Width = 632
+    Height = 484
+    Align = alClient
+    BorderSpacing.Around = 8
+    ColCount = 5
+    DefaultRowHeight = 24
+    FixedCols = 0
+    RowCount = 2
+    Font.Height = -16
+    Font.Name = 'Microsoft YaHei UI'
+    ParentFont = False
+    Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goColSizing, goRangeSelect, goRowSelect]
+    TabOrder = 3
+  end
+  object pnlEmpty: TPanel
+    Left = 24
+    Top = 208
+    Width = 608
+    Height = 460
+    Align = alClient
+    BevelOuter = bvNone
+    BorderSpacing.Around = 8
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 4
+    object lblEmpty: TLabel
+      Left = 0
+      Top = 0
+      Width = 608
+      Height = 460
+      Align = alClient
+      Alignment = taCenter
+      AutoSize = False
+      Caption = '表里现在是空的 —— 0 行'
+      Font.Color = 8421504
+      Font.Height = -21
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Layout = tlCenter
+      WordWrap = True
+    end
+  end
+end

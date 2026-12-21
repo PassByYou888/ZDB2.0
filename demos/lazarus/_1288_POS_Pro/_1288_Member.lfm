@@ -1,0 +1,316 @@
+object Member_Form: TMember_Form
+  Left = 0
+  Top = 0
+  Caption = '会员'
+  ClientHeight = 717
+  ClientWidth = 1322
+  Color = clWhite
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnShow = FormShow
+  object pnlTop: TPanel
+    Left = 0
+    Top = 0
+    Width = 1322
+    Height = 72
+    Align = alTop
+    BevelOuter = bvNone
+    Color = 15921906
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 20
+      Top = 18
+      Width = 67
+      Height = 27
+      Caption = '会员'
+      Font.Color = 3815994
+      Font.Height = -19
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblNote: TLabel
+      Left = 123
+      Top = 25
+      Width = 67
+      Height = 19
+      Caption = '查找'
+    end
+    object edSearch: TEdit
+      Left = 175
+      Top = 20
+      Width = 246
+      Height = 29
+      TabOrder = 0
+      TextHint = '卡号 / 姓名 / 电话'
+      OnChange = edSearchChange
+    end
+    object btnNew: TButton
+      Left = 694
+      Top = 19
+      Width = 101
+      Height = 34
+      Anchors = [akTop, akRight]
+      Caption = '新增'
+      TabOrder = 1
+      OnClick = btnNewClick
+    end
+    object btnSave: TButton
+      Left = 802
+      Top = 19
+      Width = 101
+      Height = 34
+      Anchors = [akTop, akRight]
+      Caption = '保存'
+      TabOrder = 2
+      OnClick = btnSaveClick
+    end
+    object btnExport: TButton
+      Left = 909
+      Top = 19
+      Width = 123
+      Height = 34
+      Anchors = [akTop, akRight]
+      Caption = '导出会员'
+      TabOrder = 3
+      OnClick = btnExportClick
+    end
+    object btnClose: TButton
+      Left = 1039
+      Top = 19
+      Width = 101
+      Height = 34
+      Anchors = [akTop, akRight]
+      Caption = '关闭'
+      TabOrder = 4
+      OnClick = btnCloseClick
+    end
+  end
+  object pnlEdit: TPanel
+    Left = 896
+    Top = 72
+    Width = 426
+    Height = 645
+    Align = alRight
+    BevelOuter = bvNone
+    Color = 16448250
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 1
+    object lblCard: TLabel
+      Left = 18
+      Top = 16
+      Width = 67
+      Height = 19
+      Caption = '卡号'
+    end
+    object lblName: TLabel
+      Left = 18
+      Top = 56
+      Width = 67
+      Height = 19
+      Caption = '姓名'
+    end
+    object lblPhone: TLabel
+      Left = 18
+      Top = 96
+      Width = 67
+      Height = 19
+      Caption = '电话'
+    end
+    object lblLevel: TLabel
+      Left = 18
+      Top = 137
+      Width = 67
+      Height = 19
+      Caption = '等级'
+    end
+    object lblDisc: TLabel
+      Left = 18
+      Top = 177
+      Width = 67
+      Height = 19
+      Caption = '折扣率'
+    end
+    object lblDiscHint: TLabel
+      Left = 208
+      Top = 177
+      Width = 190
+      Height = 19
+      Caption = '100 不打折，90 为 9 折'
+      Font.Color = 8421504
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblPointsCap: TLabel
+      Left = 18
+      Top = 220
+      Width = 45
+      Height = 19
+      Caption = '积分'
+    end
+    object lblPoints: TLabel
+      Left = 74
+      Top = 213
+      Width = 90
+      Height = 29
+      AutoSize = False
+      Caption = '0'
+      Font.Color = 3815994
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblBalCap: TLabel
+      Left = 179
+      Top = 220
+      Width = 45
+      Height = 19
+      Caption = '储值'
+    end
+    object lblBal: TLabel
+      Left = 231
+      Top = 213
+      Width = 168
+      Height = 29
+      AutoSize = False
+      Caption = '0.00'
+      Font.Color = 3815994
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblTopup: TLabel
+      Left = 18
+      Top = 260
+      Width = 67
+      Height = 19
+      Caption = '充值'
+    end
+    object lblMemo: TLabel
+      Left = 18
+      Top = 300
+      Width = 67
+      Height = 19
+      Caption = '备注'
+    end
+    object lblStatus: TLabel
+      Left = 18
+      Top = 343
+      Width = 385
+      Height = 168
+      AutoSize = False
+      Caption = '提示'
+      Font.Color = 6316128
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      WordWrap = True
+    end
+    object edCard: TEdit
+      Left = 101
+      Top = 11
+      Width = 168
+      Height = 29
+      TabOrder = 0
+      TextHint = '刷实体卡或输卡号'
+    end
+    object edName: TEdit
+      Left = 101
+      Top = 52
+      Width = 302
+      Height = 29
+      TabOrder = 1
+    end
+    object edPhone: TEdit
+      Left = 101
+      Top = 92
+      Width = 302
+      Height = 29
+      TabOrder = 2
+    end
+    object cbLevel: TComboBox
+      Left = 101
+      Top = 132
+      Width = 134
+      Height = 28
+      Style = csDropDownList
+      TabOrder = 3
+    end
+    object edDisc: TEdit
+      Left = 101
+      Top = 172
+      Width = 90
+      Height = 29
+      TabOrder = 4
+      Text = '100'
+    end
+    object edTopup: TEdit
+      Left = 101
+      Top = 255
+      Width = 123
+      Height = 29
+      TabOrder = 5
+      TextHint = '充多少'
+    end
+    object btnTopup: TButton
+      Left = 235
+      Top = 253
+      Width = 168
+      Height = 34
+      Caption = '充值入卡'
+      TabOrder = 6
+      OnClick = btnTopupClick
+    end
+    object edMemo: TEdit
+      Left = 101
+      Top = 296
+      Width = 302
+      Height = 29
+      TabOrder = 7
+    end
+  end
+  object pnlGrid: TPanel
+    Left = 0
+    Top = 72
+    Width = 896
+    Height = 645
+    Align = alClient
+    BevelOuter = bvNone
+    TabOrder = 2
+    object sg: TStringGrid
+      Left = 0
+      Top = 0
+      Width = 896
+      Height = 645
+      Align = alClient
+      ColCount = 7
+      DefaultRowHeight = 27
+      FixedCols = 0
+      RowCount = 2
+      Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect, goColSizing, goRowSelect]
+      TabOrder = 0
+      OnSelectCell = sgSelectCell
+      ColWidths = (
+        90
+        120
+        130
+        70
+        70
+        80
+        100)
+    end
+  end
+end

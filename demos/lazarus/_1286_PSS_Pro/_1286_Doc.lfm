@@ -1,0 +1,232 @@
+object Doc_Form: TDoc_Form
+  Left = 0
+  Top = 0
+  Caption = '单据中心'
+  ClientHeight = 720
+  ClientWidth = 1180
+  Color = clWhite
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnShow = FormShow
+  object pnlTop: TPanel
+    Left = 0
+    Top = 0
+    Width = 1180
+    Height = 104
+    Align = alTop
+    BevelOuter = bvNone
+    Color = 15921906
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 18
+      Top = 10
+      Width = 120
+      Height = 30
+      Caption = '单据中心'
+      Font.Color = 3815994
+      Font.Height = -22
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblKind: TLabel
+      Left = 150
+      Top = 14
+      Width = 48
+      Height = 21
+      Caption = '类型'
+    end
+    object lblState: TLabel
+      Left = 366
+      Top = 14
+      Width = 48
+      Height = 21
+      Caption = '状态'
+    end
+    object lblFrom: TLabel
+      Left = 582
+      Top = 14
+      Width = 80
+      Height = 21
+      Caption = '日期从'
+    end
+    object lblTo: TLabel
+      Left = 790
+      Top = 14
+      Width = 32
+      Height = 21
+      Caption = '到'
+    end
+    object cbKind: TComboBox
+      Left = 150
+      Top = 38
+      Width = 200
+      Height = 29
+      Style = csDropDownList
+      TabOrder = 0
+      OnChange = btnRefreshClick
+    end
+    object cbState: TComboBox
+      Left = 366
+      Top = 38
+      Width = 200
+      Height = 29
+      Style = csDropDownList
+      TabOrder = 1
+      OnChange = btnRefreshClick
+    end
+    object edFrom: TEdit
+      Left = 582
+      Top = 38
+      Width = 190
+      Height = 29
+      TabOrder = 2
+    end
+    object edTo: TEdit
+      Left = 790
+      Top = 38
+      Width = 160
+      Height = 29
+      TabOrder = 3
+    end
+    object btnPost: TButton
+      Left = 962
+      Top = 10
+      Width = 96
+      Height = 34
+      Anchors = [akTop, akRight]
+      Caption = '审核过账'
+      TabOrder = 4
+      OnClick = btnPostClick
+    end
+    object btnReverse: TButton
+      Left = 962
+      Top = 54
+      Width = 96
+      Height = 34
+      Anchors = [akTop, akRight]
+      Caption = '冲红'
+      TabOrder = 5
+      OnClick = btnReverseClick
+    end
+    object btnDrop: TButton
+      Left = 1068
+      Top = 10
+      Width = 96
+      Height = 34
+      Anchors = [akTop, akRight]
+      Caption = '删除草稿'
+      TabOrder = 6
+      OnClick = btnDropClick
+    end
+    object btnClose: TButton
+      Left = 1068
+      Top = 54
+      Width = 96
+      Height = 34
+      Anchors = [akTop, akRight]
+      Caption = '关闭'
+      TabOrder = 7
+      OnClick = btnCloseClick
+    end
+  end
+  object pnlBottom: TPanel
+    Left = 0
+    Top = 500
+    Width = 1180
+    Height = 220
+    Align = alBottom
+    BevelOuter = bvNone
+    Color = 16448250
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 1
+    object lblLines: TLabel
+      Left = 14
+      Top = 8
+      Width = 96
+      Height = 24
+      Caption = '分录明细'
+      Font.Color = 3815994
+      Font.Height = -18
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object sgLines: TStringGrid
+      Left = 14
+      Top = 38
+      Width = 1152
+      Height = 130
+      Anchors = [akLeft, akTop, akRight, akBottom]
+      ColCount = 6
+      DefaultRowHeight = 28
+      FixedCols = 0
+      RowCount = 2
+      Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect, goColSizing, goRowSelect]
+      TabOrder = 0
+      ColWidths = (
+        90
+        280
+        90
+        100
+        110
+        110)
+    end
+    object lblStatus: TLabel
+      Left = 14
+      Top = 176
+      Width = 1152
+      Height = 36
+      Anchors = [akLeft, akTop, akRight]
+      Caption = '状态'
+      Font.Color = 6316128
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      AutoSize = False
+      WordWrap = True
+    end
+    object btnRefresh: TButton
+      Left = 1058
+      Top = 4
+      Width = 108
+      Height = 30
+      Anchors = [akTop, akRight]
+      Caption = '刷新'
+      TabOrder = 1
+      OnClick = btnRefreshClick
+    end
+  end
+  object sgDocs: TStringGrid
+    Left = 0
+    Top = 104
+    Width = 1180
+    Height = 396
+    Align = alClient
+    ColCount = 8
+    DefaultRowHeight = 28
+    FixedCols = 0
+    RowCount = 2
+    Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect, goColSizing, goRowSelect]
+    TabOrder = 2
+    OnSelectCell = sgDocsSelectCell
+    ColWidths = (
+      140
+      100
+      190
+      170
+      100
+      110
+      90
+      220)
+  end
+end

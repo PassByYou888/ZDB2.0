@@ -1,0 +1,611 @@
+object ZDB2DemoForm: TZDB2DemoForm
+  Left = 0
+  Top = 0
+  Caption = 'ZDB2 组件包演示 - 关系数据库层'
+  ClientHeight = 860
+  ClientWidth = 1400
+  Color = clBtnFace
+  Constraints.MinHeight = 660
+  Constraints.MinWidth = 1080
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  object Pages: TPageControl
+    Left = 0
+    Top = 0
+    Width = 1400
+    Height = 830
+    ActivePage = TabOverview
+    Align = alClient
+    TabOrder = 0
+    object TabOverview: TTabSheet
+      Caption = '1 总览'
+      object pnlOverviewHead: TPanel
+        Left = 0
+        Top = 0
+        Width = 1394
+        Height = 88
+        Align = alTop
+        BevelOuter = bvNone
+        TabOrder = 0
+        object lblOverviewUse: TLabel
+          Left = 12
+          Top = 8
+          Width = 1250
+          Height = 30
+          Anchors = [akLeft, akTop, akRight]
+          AutoSize = False
+          Caption = '用途：这套演示用 ZDB2Components 控件包搭起来，逐页展示 ZDB2 关系层的能力面。'
+          WordWrap = True
+        end
+        object lblOverviewPath: TLabel
+          Left = 12
+          Top = 44
+          Width = 1250
+          Height = 30
+          Anchors = [akLeft, akTop, akRight]
+          AutoSize = False
+          Caption = '点击路径：点页签标题切换页面；本页两个按钮分别重建示例库、打开数据目录。'
+          WordWrap = True
+        end
+      end
+      object memoOverview: TMemo
+        Left = 12
+        Top = 96
+        Width = 1330
+        Height = 560
+        Anchors = [akLeft, akTop, akRight, akBottom]
+        ReadOnly = True
+        ScrollBars = ssBoth
+        TabOrder = 1
+        WordWrap = False
+      end
+      object btnRebuild: TButton
+        Left = 12
+        Top = 670
+        Width = 340
+        Height = 36
+        Anchors = [akLeft, akBottom]
+        Caption = '重建示例库（清空并重新灌 12 行）'
+        TabOrder = 2
+        OnClick = On_Rebuild_DB
+      end
+      object btnOpenDir: TButton
+        Left = 366
+        Top = 670
+        Width = 300
+        Height = 36
+        Anchors = [akLeft, akBottom]
+        Caption = '在资源管理器中打开数据目录'
+        TabOrder = 3
+        OnClick = On_Open_Dir
+      end
+    end
+    object TabDataset: TTabSheet
+      Caption = '2 数据集'
+      object pnlDatasetHead: TPanel
+        Left = 0
+        Top = 0
+        Width = 1394
+        Height = 88
+        Align = alTop
+        BevelOuter = bvNone
+        TabOrder = 0
+        object lblDatasetUse: TLabel
+          Left = 12
+          Top = 8
+          Width = 1250
+          Height = 30
+          Anchors = [akLeft, akTop, akRight]
+          AutoSize = False
+          Caption = '用途：把控件包里的 TZDB2DataSet 绑到 TDBGrid，翻页、改单元格、提交、删除都走标准 TDataSet 接口。'
+          WordWrap = True
+        end
+        object lblDatasetPath: TLabel
+          Left = 12
+          Top = 44
+          Width = 1250
+          Height = 30
+          Anchors = [akLeft, akTop, akRight]
+          AutoSize = False
+          Caption = '点击路径：先点“重新打开”装数据 → 点网格单元格直接改 → 点“提交”落盘。'
+          WordWrap = True
+        end
+      end
+      object btnReload: TButton
+        Left = 12
+        Top = 96
+        Width = 120
+        Height = 36
+        Caption = '重新打开'
+        TabOrder = 1
+        OnClick = On_Reload
+      end
+      object btnAppend: TButton
+        Left = 140
+        Top = 96
+        Width = 110
+        Height = 36
+        Caption = '新增行'
+        TabOrder = 2
+        OnClick = On_Append
+      end
+      object btnPost: TButton
+        Left = 258
+        Top = 96
+        Width = 100
+        Height = 36
+        Caption = '提交'
+        TabOrder = 3
+        OnClick = On_Post
+      end
+      object btnCancelEdit: TButton
+        Left = 366
+        Top = 96
+        Width = 100
+        Height = 36
+        Caption = '取消'
+        TabOrder = 4
+        OnClick = On_Cancel
+      end
+      object btnDelete: TButton
+        Left = 474
+        Top = 96
+        Width = 140
+        Height = 36
+        Caption = '删除当前行'
+        TabOrder = 5
+        OnClick = On_Delete
+      end
+      object lblRowCount: TLabel
+        Left = 640
+        Top = 102
+        Width = 660
+        Height = 24
+        Caption = '未打开'
+      end
+      object gridData: TDBGrid
+        Left = 12
+        Top = 146
+        Width = 1330
+        Height = 600
+        Anchors = [akLeft, akTop, akRight, akBottom]
+        Options = [dgEditing, dgTitles, dgIndicator, dgColumnResize, dgColLines, dgRowLines, dgTabs, dgRowSelect]
+        AutoFillColumns = True
+        TabOrder = 6
+      end
+    end
+    object TabSQL: TTabSheet
+      Caption = '3 SQL 控制台'
+      object pnlSQLHead: TPanel
+        Left = 0
+        Top = 0
+        Width = 1394
+        Height = 88
+        Align = alTop
+        BevelOuter = bvNone
+        TabOrder = 0
+        object lblSQLUse: TLabel
+          Left = 12
+          Top = 8
+          Width = 1250
+          Height = 30
+          Anchors = [akLeft, akTop, akRight]
+          AutoSize = False
+          Caption = '用途：在一张表上执行 CREATE / INSERT / SELECT / UPDATE / DELETE，结果落格子，耗时与影响行数落日志。'
+          WordWrap = True
+        end
+        object lblSQLPath: TLabel
+          Left = 12
+          Top = 44
+          Width = 1250
+          Height = 30
+          Anchors = [akLeft, akTop, akRight]
+          AutoSize = False
+          Caption = '点击路径：在左上文本框里改 SQL → 点“执行” → 结果显示在右侧格子，日志在下方。'
+          WordWrap = True
+        end
+      end
+      object memoSQL: TMemo
+        Left = 12
+        Top = 96
+        Width = 660
+        Height = 300
+        Anchors = [akLeft, akTop]
+        ScrollBars = ssBoth
+        TabOrder = 1
+      end
+      object btnRunSQL: TButton
+        Left = 12
+        Top = 404
+        Width = 120
+        Height = 36
+        Caption = '执行'
+        TabOrder = 2
+        OnClick = On_SQL_Execute
+      end
+      object gridSQL: TStringGrid
+        Left = 686
+        Top = 96
+        Width = 656
+        Height = 344
+        Anchors = [akLeft, akTop, akRight]
+        ColCount = 1
+        DefaultRowHeight = 24
+        FixedCols = 0
+        Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goColSizing, goRowSelect]
+        RowCount = 2
+        TabOrder = 3
+      end
+      object memoSQLLog: TMemo
+        Left = 12
+        Top = 452
+        Width = 1330
+        Height = 300
+        Anchors = [akLeft, akTop, akRight, akBottom]
+        ReadOnly = True
+        ScrollBars = ssBoth
+        TabOrder = 4
+        WordWrap = False
+      end
+    end
+    object TabTools: TTabSheet
+      Caption = '4 工具链'
+      object pnlToolsHead: TPanel
+        Left = 0
+        Top = 0
+        Width = 1394
+        Height = 88
+        Align = alTop
+        BevelOuter = bvNone
+        TabOrder = 0
+        object lblToolsUse: TLabel
+          Left = 12
+          Top = 8
+          Width = 1250
+          Height = 30
+          Anchors = [akLeft, akTop, akRight]
+          AutoSize = False
+          Caption = '用途：导出 CSV 与 JSON、整库备份还原、重建压缩，以及一次“写入后回滚”的事务演示。'
+          WordWrap = True
+        end
+        object lblToolsPath: TLabel
+          Left = 12
+          Top = 44
+          Width = 1250
+          Height = 30
+          Anchors = [akLeft, akTop, akRight]
+          AutoSize = False
+          Caption = '点击路径：依次点这排按钮，每步结果写进下方日志；导出与备份落在 exe 同目录。'
+          WordWrap = True
+        end
+      end
+      object btnExportCSV: TButton
+        Left = 12
+        Top = 96
+        Width = 130
+        Height = 36
+        Caption = '导出 CSV'
+        TabOrder = 1
+        OnClick = On_Export_CSV
+      end
+      object btnImportCSV: TButton
+        Left = 150
+        Top = 96
+        Width = 130
+        Height = 36
+        Caption = '导入 CSV'
+        TabOrder = 2
+        OnClick = On_Import_CSV
+      end
+      object btnExportJSON: TButton
+        Left = 288
+        Top = 96
+        Width = 130
+        Height = 36
+        Caption = '导出 JSON'
+        TabOrder = 3
+        OnClick = On_Export_JSON
+      end
+      object btnBackup: TButton
+        Left = 426
+        Top = 96
+        Width = 130
+        Height = 36
+        Caption = '整库备份'
+        TabOrder = 4
+        OnClick = On_Backup
+      end
+      object btnRestore: TButton
+        Left = 564
+        Top = 96
+        Width = 130
+        Height = 36
+        Caption = '整库还原'
+        TabOrder = 5
+        OnClick = On_Restore
+      end
+      object btnCompact: TButton
+        Left = 702
+        Top = 96
+        Width = 130
+        Height = 36
+        Caption = '压缩重建'
+        TabOrder = 6
+        OnClick = On_Compact
+      end
+      object btnTrans: TButton
+        Left = 840
+        Top = 96
+        Width = 200
+        Height = 36
+        Caption = '事务：写入后回滚'
+        TabOrder = 7
+        OnClick = On_Trans_Rollback
+      end
+      object memoToolsLog: TMemo
+        Left = 12
+        Top = 150
+        Width = 1330
+        Height = 600
+        Anchors = [akLeft, akTop, akRight, akBottom]
+        ReadOnly = True
+        ScrollBars = ssBoth
+        TabOrder = 8
+        WordWrap = False
+      end
+    end
+    object TabScript: TTabSheet
+      Caption = '5 脚本引擎'
+      object pnlScriptHead: TPanel
+        Left = 0
+        Top = 0
+        Width = 1394
+        Height = 88
+        Align = alTop
+        BevelOuter = bvNone
+        TabOrder = 0
+        object lblScriptUse: TLabel
+          Left = 12
+          Top = 8
+          Width = 1250
+          Height = 30
+          Anchors = [akLeft, akTop, akRight]
+          AutoSize = False
+          Caption = '用途：一段文本驱动维护作业，ECHO / BACKUP / COMPACT / EXPORT 与 SQL 混排，遇错即停并报出行号。'
+          WordWrap = True
+        end
+        object lblScriptPath: TLabel
+          Left = 12
+          Top = 44
+          Width = 1250
+          Height = 30
+          Anchors = [akLeft, akTop, akRight]
+          AutoSize = False
+          Caption = '点击路径：点“运行脚本”，下方日志按语句逐条打印成功与否。'
+          WordWrap = True
+        end
+      end
+      object memoScript: TMemo
+        Left = 12
+        Top = 96
+        Width = 1330
+        Height = 240
+        Anchors = [akLeft, akTop, akRight]
+        ScrollBars = ssBoth
+        TabOrder = 1
+      end
+      object btnRunScript: TButton
+        Left = 12
+        Top = 344
+        Width = 130
+        Height = 36
+        Caption = '运行脚本'
+        TabOrder = 2
+        OnClick = On_Run_Script
+      end
+      object memoScriptLog: TMemo
+        Left = 12
+        Top = 388
+        Width = 1330
+        Height = 340
+        Anchors = [akLeft, akTop, akRight, akBottom]
+        ReadOnly = True
+        ScrollBars = ssBoth
+        TabOrder = 3
+        WordWrap = False
+      end
+    end
+    object TabBench: TTabSheet
+      Caption = '6 规模与吞吐'
+      object pnlBenchHead: TPanel
+        Left = 0
+        Top = 0
+        Width = 1394
+        Height = 88
+        Align = alTop
+        BevelOuter = bvNone
+        TabOrder = 0
+        object lblBenchUse: TLabel
+          Left = 12
+          Top = 8
+          Width = 1250
+          Height = 30
+          Anchors = [akLeft, akTop, akRight]
+          AutoSize = False
+          Caption = '用途：现场建三档规模的表，分别量“打开”与“全表扫描”，结果上表也上柱状图。'
+          WordWrap = True
+        end
+        object lblBenchPath: TLabel
+          Left = 12
+          Top = 44
+          Width = 1250
+          Height = 30
+          Anchors = [akLeft, akTop, akRight]
+          AutoSize = False
+          Caption = '点击路径：点“跑三档基准”，进度写进下方日志，完成后表格与柱状图同时刷新。'
+          WordWrap = True
+        end
+      end
+      object btnBenchRun: TButton
+        Left = 12
+        Top = 96
+        Width = 360
+        Height = 36
+        Caption = '跑三档基准（1k / 10k / 100k）'
+        TabOrder = 1
+        OnClick = On_Bench_Run
+      end
+      object gridBench: TStringGrid
+        Left = 12
+        Top = 146
+        Width = 560
+        Height = 150
+        Anchors = [akLeft, akTop]
+        ColCount = 4
+        DefaultRowHeight = 24
+        FixedCols = 1
+        Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goColSizing]
+        RowCount = 4
+        TabOrder = 2
+      end
+      object paintBench: TPaintBox
+        Left = 590
+        Top = 146
+        Width = 730
+        Height = 250
+        Anchors = [akLeft, akTop, akRight]
+        OnPaint = On_Bench_Paint
+      end
+      object memoBenchLog: TMemo
+        Left = 12
+        Top = 410
+        Width = 1318
+        Height = 350
+        Anchors = [akLeft, akTop, akRight, akBottom]
+        ReadOnly = True
+        ScrollBars = ssBoth
+        TabOrder = 3
+        WordWrap = False
+      end
+    end
+    object TabPower: TTabSheet
+      Caption = '7 断电与自愈'
+      object pnlPowerHead: TPanel
+        Left = 0
+        Top = 0
+        Width = 1394
+        Height = 88
+        Align = alTop
+        BevelOuter = bvNone
+        TabOrder = 0
+        object lblPowerUse: TLabel
+          Left = 12
+          Top = 8
+          Width = 1250
+          Height = 30
+          Anchors = [akLeft, akTop, akRight]
+          AutoSize = False
+          Caption = '用途：子进程持续写入时被整进程结束，父进程重开同一张表逐行校验；再把副本截断，验证损坏会被报出而不是静默变空表。'
+          WordWrap = True
+        end
+        object lblPowerPath: TLabel
+          Left = 12
+          Top = 44
+          Width = 1250
+          Height = 30
+          Anchors = [akLeft, akTop, akRight]
+          AutoSize = False
+          Caption = '点击路径：先点①看断点数与恢复行数，再点②看它报错还是自愈。'
+          WordWrap = True
+        end
+      end
+      object btnPowerRun: TButton
+        Left = 12
+        Top = 96
+        Width = 380
+        Height = 36
+        Caption = '① 写入中突然断电（子进程被结束）'
+        TabOrder = 1
+        OnClick = On_Power_Run
+      end
+      object btnPowerTamper: TButton
+        Left = 404
+        Top = 96
+        Width = 380
+        Height = 36
+        Caption = '② 截断一个副本，看它报错还是自愈'
+        TabOrder = 2
+        OnClick = On_Power_Tamper
+      end
+      object memoPowerLog: TMemo
+        Left = 12
+        Top = 146
+        Width = 1318
+        Height = 600
+        Anchors = [akLeft, akTop, akRight, akBottom]
+        ReadOnly = True
+        ScrollBars = ssBoth
+        TabOrder = 3
+        WordWrap = True
+      end
+    end
+    object TabAbout: TTabSheet
+      Caption = '8 关于'
+      object pnlAboutHead: TPanel
+        Left = 0
+        Top = 0
+        Width = 1394
+        Height = 88
+        Align = alTop
+        BevelOuter = bvNone
+        TabOrder = 0
+        object lblAboutUse: TLabel
+          Left = 12
+          Top = 8
+          Width = 1250
+          Height = 30
+          Anchors = [akLeft, akTop, akRight]
+          AutoSize = False
+          Caption = '用途：两个控件包的路径、安装方式与本次演示用到的单元清单。'
+          WordWrap = True
+        end
+        object lblAboutPath: TLabel
+          Left = 12
+          Top = 44
+          Width = 1250
+          Height = 30
+          Anchors = [akLeft, akTop, akRight]
+          AutoSize = False
+          Caption = '点击路径：无需点击，本页是说明页。'
+          WordWrap = True
+        end
+      end
+      object memoAbout: TMemo
+        Left = 12
+        Top = 96
+        Width = 1330
+        Height = 620
+        Anchors = [akLeft, akTop, akRight, akBottom]
+        ReadOnly = True
+        ScrollBars = ssBoth
+        TabOrder = 1
+        WordWrap = False
+      end
+    end
+  end
+  object StatusBar: TStatusBar
+    Left = 0
+    Top = 830
+    Width = 1400
+    Height = 30
+    Align = alBottom
+    Panels = <>
+    SimplePanel = True
+  end
+end

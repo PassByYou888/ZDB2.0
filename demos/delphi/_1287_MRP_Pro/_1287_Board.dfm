@@ -1,0 +1,347 @@
+object Board_Form: TBoard_Form
+  Left = 0
+  Top = 0
+  Caption = #36710#38388#30475#26495
+  ClientHeight = 720
+  ClientWidth = 1280
+  Color = 2103831
+  Font.Charset = GB2312_CHARSET
+  Font.Color = clWhite
+  Font.Height = -13
+  Font.Name = #24494#36719#38597#40657
+  Font.Style = []
+  Position = poScreenCenter
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnShow = FormShow
+  TextHeight = 17
+  object pnlTop: TPanel
+    Left = 0
+    Top = 0
+    Width = 1280
+    Height = 72
+    Align = alTop
+    BevelOuter = bvNone
+    Color = 2103831
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 24
+      Top = 10
+      Width = 150
+      Height = 32
+      Caption = #36710#38388#30475#26495
+      Font.Charset = GB2312_CHARSET
+      Font.Color = clWhite
+      Font.Height = -24
+      Font.Name = #24494#36719#38597#40657
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblSub: TLabel
+      Left = 24
+      Top = 46
+      Width = 720
+      Height = 17
+      Caption = #21482#35835#22823#23631#65306#27599' 5 '#31186#33258#21160#21047#26032#19968#27425#65292#23631#24149#19978#30340#27599#20010#25968#23383#37117#26469#33258#19968#24352#24050#36807#36134#30340#21333#25454#12290
+      Font.Charset = GB2312_CHARSET
+      Font.Color = 11444378
+      Font.Height = -12
+      Font.Name = #24494#36719#38597#40657
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblClock: TLabel
+      Left = 1024
+      Top = 18
+      Width = 232
+      Height = 30
+      Alignment = taRightJustify
+      AutoSize = False
+      Caption = '--'
+      Font.Charset = GB2312_CHARSET
+      Font.Color = 11587637
+      Font.Height = -19
+      Font.Name = #24494#36719#38597#40657
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+  end
+  object pnlKpi: TPanel
+    Left = 0
+    Top = 72
+    Width = 1280
+    Height = 92
+    Align = alTop
+    BevelOuter = bvNone
+    Color = 2103831
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 1
+    object pnlK1: TPanel
+      Left = 24
+      Top = 8
+      Width = 299
+      Height = 76
+      BevelOuter = bvNone
+      Color = 3023904
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 0
+      object lblV1: TLabel
+        Left = 18
+        Top = 6
+        Width = 120
+        Height = 40
+        Caption = '0'
+        Font.Charset = GB2312_CHARSET
+        Font.Color = clWhite
+        Font.Height = -30
+        Font.Name = #24494#36719#38597#40657
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object lblC1: TLabel
+        Left = 18
+        Top = 50
+        Width = 220
+        Height = 17
+        Caption = #22312#21046#24037#21333#65288#24050#19979#36798' + '#29983#20135#20013#65289
+        Font.Charset = GB2312_CHARSET
+        Font.Color = 11444378
+        Font.Height = -12
+        Font.Name = #24494#36719#38597#40657
+        Font.Style = []
+        ParentFont = False
+      end
+    end
+    object pnlK2: TPanel
+      Left = 335
+      Top = 8
+      Width = 299
+      Height = 76
+      BevelOuter = bvNone
+      Color = 3023904
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 1
+      object lblV2: TLabel
+        Left = 18
+        Top = 6
+        Width = 120
+        Height = 40
+        Caption = '0'
+        Font.Charset = GB2312_CHARSET
+        Font.Color = clWhite
+        Font.Height = -30
+        Font.Name = #24494#36719#38597#40657
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object lblC2: TLabel
+        Left = 18
+        Top = 50
+        Width = 220
+        Height = 17
+        Caption = #24453#24320#24037#24037#24207#65288#36824#27809#26377#25253#24037#65289
+        Font.Charset = GB2312_CHARSET
+        Font.Color = 11444378
+        Font.Height = -12
+        Font.Name = #24494#36719#38597#40657
+        Font.Style = []
+        ParentFont = False
+      end
+    end
+    object pnlK3: TPanel
+      Left = 646
+      Top = 8
+      Width = 299
+      Height = 76
+      BevelOuter = bvNone
+      Color = 3023904
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 2
+      object lblV3: TLabel
+        Left = 18
+        Top = 6
+        Width = 120
+        Height = 40
+        Caption = '0'
+        Font.Charset = GB2312_CHARSET
+        Font.Color = clWhite
+        Font.Height = -30
+        Font.Name = #24494#36719#38597#40657
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object lblC3: TLabel
+        Left = 18
+        Top = 50
+        Width = 240
+        Height = 17
+        Caption = #20170#26085#25253#24037#21512#26684#25968#65288#20214#65289
+        Font.Charset = GB2312_CHARSET
+        Font.Color = 11444378
+        Font.Height = -12
+        Font.Name = #24494#36719#38597#40657
+        Font.Style = []
+        ParentFont = False
+      end
+    end
+    object pnlK4: TPanel
+      Left = 957
+      Top = 8
+      Width = 299
+      Height = 76
+      BevelOuter = bvNone
+      Color = 3023904
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 3
+      object lblV4: TLabel
+        Left = 18
+        Top = 6
+        Width = 120
+        Height = 40
+        Caption = '0'
+        Font.Charset = GB2312_CHARSET
+        Font.Color = clWhite
+        Font.Height = -30
+        Font.Name = #24494#36719#38597#40657
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object lblC4: TLabel
+        Left = 18
+        Top = 50
+        Width = 240
+        Height = 17
+        Caption = #20170#26085#26816#39564#25209#27425#65288#25209#65289
+        Font.Charset = GB2312_CHARSET
+        Font.Color = 11444378
+        Font.Height = -12
+        Font.Name = #24494#36719#38597#40657
+        Font.Style = []
+        ParentFont = False
+      end
+    end
+  end
+  object pnlBody: TPanel
+    Left = 0
+    Top = 164
+    Width = 1280
+    Height = 528
+    Align = alClient
+    BevelOuter = bvNone
+    Color = 2103831
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 2
+    object lblMoCap: TLabel
+      Left = 24
+      Top = 4
+      Width = 400
+      Height = 17
+      Caption = #24037#21333#36827#24230#65288#22312#21046' + '#26368#36817#23436#24037#65289
+      Font.Charset = GB2312_CHARSET
+      Font.Color = 11587637
+      Font.Height = -12
+      Font.Name = #24494#36719#38597#40657
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblOpCap: TLabel
+      Left = 648
+      Top = 4
+      Width = 400
+      Height = 17
+      Caption = #24037#24207#38431#21015#65288#25353#24037#20316#20013#24515#25490#24207#65289
+      Font.Charset = GB2312_CHARSET
+      Font.Color = 11587637
+      Font.Height = -12
+      Font.Name = #24494#36719#38597#40657
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object sgMo: TStringGrid
+      Left = 24
+      Top = 28
+      Width = 608
+      Height = 480
+      Anchors = [akLeft, akTop, akBottom]
+      Color = 1709074
+      ColCount = 6
+      DefaultRowHeight = 30
+      FixedColor = 4206634
+      FixedCols = 0
+      RowCount = 2
+      Font.Charset = GB2312_CHARSET
+      Font.Color = clWhite
+      Font.Height = -13
+      Font.Name = #24494#36719#38597#40657
+      Font.Style = []
+      Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRowSelect, goThumbTracking]
+      ParentFont = False
+      ScrollBars = ssVertical
+      TabOrder = 0
+      OnDrawCell = sgMoDrawCell
+    end
+    object sgOp: TStringGrid
+      Left = 648
+      Top = 28
+      Width = 608
+      Height = 480
+      Anchors = [akLeft, akTop, akRight, akBottom]
+      Color = 1709074
+      ColCount = 7
+      DefaultRowHeight = 30
+      FixedColor = 4206634
+      FixedCols = 0
+      RowCount = 2
+      Font.Charset = GB2312_CHARSET
+      Font.Color = clWhite
+      Font.Height = -13
+      Font.Name = #24494#36719#38597#40657
+      Font.Style = []
+      Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRowSelect, goThumbTracking]
+      ParentFont = False
+      ScrollBars = ssVertical
+      TabOrder = 1
+      OnDrawCell = sgOpDrawCell
+    end
+  end
+  object pnlFoot: TPanel
+    Left = 0
+    Top = 692
+    Width = 1280
+    Height = 28
+    Align = alBottom
+    BevelOuter = bvNone
+    Color = 2103831
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 3
+    object lblStatus: TLabel
+      Left = 24
+      Top = 5
+      Width = 1200
+      Height = 17
+      AutoSize = False
+      Caption = '--'
+      Font.Charset = GB2312_CHARSET
+      Font.Color = 11444378
+      Font.Height = -12
+      Font.Name = #24494#36719#38597#40657
+      Font.Style = []
+      ParentFont = False
+    end
+  end
+  object Timer1: TTimer
+    Interval = 5000
+    OnTimer = Timer1Timer
+    Left = 16
+    Top = 16
+  end
+end

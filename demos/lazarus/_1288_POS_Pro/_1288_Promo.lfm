@@ -1,0 +1,347 @@
+object Promo_Form: TPromo_Form
+  Left = 0
+  Top = 0
+  Caption = '促销'
+  ClientHeight = 762
+  ClientWidth = 1322
+  Color = clWhite
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnShow = FormShow
+  object pnlTop: TPanel
+    Left = 0
+    Top = 0
+    Width = 1322
+    Height = 72
+    Align = alTop
+    BevelOuter = bvNone
+    Color = 15921906
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 20
+      Top = 18
+      Width = 67
+      Height = 27
+      Caption = '促销'
+      Font.Color = 3815994
+      Font.Height = -19
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object btnNew: TButton
+      Left = 784
+      Top = 19
+      Width = 101
+      Height = 34
+      Anchors = [akTop, akRight]
+      Caption = '新增'
+      TabOrder = 0
+      OnClick = btnNewClick
+    end
+    object btnSave: TButton
+      Left = 892
+      Top = 19
+      Width = 101
+      Height = 34
+      Anchors = [akTop, akRight]
+      Caption = '保存'
+      TabOrder = 1
+      OnClick = btnSaveClick
+    end
+    object btnDel: TButton
+      Left = 999
+      Top = 19
+      Width = 101
+      Height = 34
+      Anchors = [akTop, akRight]
+      Caption = '删除'
+      TabOrder = 2
+      OnClick = btnDelClick
+    end
+    object btnClose: TButton
+      Left = 1107
+      Top = 19
+      Width = 101
+      Height = 34
+      Anchors = [akTop, akRight]
+      Caption = '关闭'
+      TabOrder = 3
+      OnClick = btnCloseClick
+    end
+  end
+  object pnlEdit: TPanel
+    Left = 874
+    Top = 72
+    Width = 448
+    Height = 690
+    Align = alRight
+    BevelOuter = bvNone
+    Color = 16448250
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 1
+    object lblName: TLabel
+      Left = 18
+      Top = 13
+      Width = 67
+      Height = 19
+      Caption = '名称'
+    end
+    object lblKind: TLabel
+      Left = 18
+      Top = 54
+      Width = 67
+      Height = 19
+      Caption = '类型'
+    end
+    object lblTarget: TLabel
+      Left = 246
+      Top = 54
+      Width = 45
+      Height = 19
+      Caption = '范围'
+    end
+    object lblTargetVal: TLabel
+      Left = 18
+      Top = 94
+      Width = 78
+      Height = 19
+      Caption = '对象'
+    end
+    object lblValue: TLabel
+      Left = 18
+      Top = 134
+      Width = 67
+      Height = 19
+      Caption = '数值'
+    end
+    object lblValueHint: TLabel
+      Left = 213
+      Top = 134
+      Width = 213
+      Height = 19
+      Caption = '一件卖这个价'
+      Font.Color = 8421504
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblMin: TLabel
+      Left = 18
+      Top = 175
+      Width = 78
+      Height = 19
+      Caption = '满额'
+    end
+    object lblQtyMin: TLabel
+      Left = 235
+      Top = 175
+      Width = 67
+      Height = 19
+      Caption = '满件'
+    end
+    object lblFrom: TLabel
+      Left = 18
+      Top = 215
+      Width = 78
+      Height = 19
+      Caption = '起始日'
+    end
+    object lblTo: TLabel
+      Left = 224
+      Top = 215
+      Width = 45
+      Height = 19
+      Caption = '截止'
+    end
+    object lblHm: TLabel
+      Left = 18
+      Top = 255
+      Width = 78
+      Height = 19
+      Caption = '起始时'
+    end
+    object lblHmTo: TLabel
+      Left = 202
+      Top = 255
+      Width = 45
+      Height = 19
+      Caption = '截止'
+    end
+    object lblMemo: TLabel
+      Left = 18
+      Top = 325
+      Width = 67
+      Height = 19
+      Caption = '备注'
+    end
+    object lblStatus: TLabel
+      Left = 18
+      Top = 361
+      Width = 403
+      Height = 202
+      AutoSize = False
+      Caption = '提示'
+      Font.Color = 6316128
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      WordWrap = True
+    end
+    object edName: TEdit
+      Left = 101
+      Top = 9
+      Width = 325
+      Height = 29
+      TabOrder = 0
+    end
+    object cbKind: TComboBox
+      Left = 101
+      Top = 49
+      Width = 123
+      Height = 28
+      Style = csDropDownList
+      TabOrder = 1
+      OnChange = cbKindChange
+    end
+    object cbTarget: TComboBox
+      Left = 302
+      Top = 49
+      Width = 123
+      Height = 28
+      Style = csDropDownList
+      TabOrder = 2
+    end
+    object edTargetVal: TEdit
+      Left = 101
+      Top = 90
+      Width = 325
+      Height = 29
+      TabOrder = 3
+      TextHint = '单品填商品编码，品类填分类名，全场留空'
+    end
+    object edValue: TEdit
+      Left = 101
+      Top = 130
+      Width = 101
+      Height = 29
+      TabOrder = 4
+    end
+    object edMin: TEdit
+      Left = 101
+      Top = 170
+      Width = 101
+      Height = 29
+      TabOrder = 5
+      Text = '0'
+    end
+    object edQtyMin: TEdit
+      Left = 302
+      Top = 170
+      Width = 67
+      Height = 29
+      TabOrder = 6
+      Text = '0'
+    end
+    object edFrom: TEdit
+      Left = 101
+      Top = 211
+      Width = 101
+      Height = 29
+      TabOrder = 7
+      TextHint = '2026-12-01'
+    end
+    object edTo: TEdit
+      Left = 280
+      Top = 211
+      Width = 101
+      Height = 29
+      TabOrder = 8
+      TextHint = '可空'
+    end
+    object edFromHm: TEdit
+      Left = 101
+      Top = 251
+      Width = 78
+      Height = 29
+      TabOrder = 9
+      TextHint = '18:00'
+    end
+    object edToHm: TEdit
+      Left = 258
+      Top = 251
+      Width = 78
+      Height = 29
+      TabOrder = 10
+      TextHint = '20:00'
+    end
+    object cbMemberOnly: TCheckBox
+      Left = 101
+      Top = 289
+      Width = 134
+      Height = 24
+      Caption = '仅会员可享'
+      TabOrder = 11
+    end
+    object cbEnabled: TCheckBox
+      Left = 258
+      Top = 289
+      Width = 112
+      Height = 24
+      Caption = '启用'
+      Checked = True
+      State = cbChecked
+      TabOrder = 12
+    end
+    object edMemo: TEdit
+      Left = 101
+      Top = 320
+      Width = 325
+      Height = 29
+      TabOrder = 13
+    end
+  end
+  object pnlGrid: TPanel
+    Left = 0
+    Top = 72
+    Width = 874
+    Height = 690
+    Align = alClient
+    BevelOuter = bvNone
+    TabOrder = 2
+    object sg: TStringGrid
+      Left = 0
+      Top = 0
+      Width = 874
+      Height = 690
+      Align = alClient
+      ColCount = 9
+      DefaultRowHeight = 27
+      FixedCols = 0
+      RowCount = 2
+      Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect, goColSizing, goRowSelect]
+      TabOrder = 0
+      OnSelectCell = sgSelectCell
+      ColWidths = (
+        130
+        60
+        50
+        100
+        70
+        80
+        210
+        60
+        60)
+    end
+  end
+end

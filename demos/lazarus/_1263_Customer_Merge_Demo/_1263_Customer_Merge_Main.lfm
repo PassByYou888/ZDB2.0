@@ -1,0 +1,234 @@
+object MergeForm: TMergeForm
+  Left = 0
+  Top = 0
+  Caption = '重复客户合并'
+  ClientHeight = 720
+  ClientWidth = 1020
+  Color = clBtnFace
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Position = poScreenCenter
+  Constraints.MinHeight = 700
+  Constraints.MinWidth = 1028
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnResize = FormResize
+  object pnlTop: TPanel
+    Left = 0
+    Top = 0
+    Width = 1020
+    Height = 122
+    Align = alTop
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 24
+      Top = 14
+      Width = 300
+      Height = 34
+      Caption = '重复客户合并'
+      Font.Height = -26
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblPain: TLabel
+      Left = 24
+      Top = 58
+      Width = 960
+      Height = 24
+      AutoSize = False
+      Caption = '同一个人被录了三遍：大小写、空格、横线、全角数字都不一样，报表里就成了三个人。'
+      Font.Color = clGray
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object lblRule: TLabel
+      Left = 24
+      Top = 88
+      Width = 960
+      Height = 22
+      AutoSize = False
+      Caption = '怎么用：① 载入示例客户　② 找出重复　③ 合并重复。合并只把重复行指向主记录，不删除任何一行。'
+      Font.Color = clNavy
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+  end
+  object pnlButtons: TPanel
+    Left = 0
+    Top = 122
+    Width = 1020
+    Height = 62
+    Align = alTop
+    BevelOuter = bvNone
+    TabOrder = 1
+    object btnSeed: TButton
+      Left = 24
+      Top = 10
+      Width = 170
+      Height = 38
+      Caption = '① 载入示例客户'
+      TabOrder = 0
+      OnClick = On_Seed
+    end
+    object btnFind: TButton
+      Left = 206
+      Top = 10
+      Width = 170
+      Height = 38
+      Caption = '② 找出重复'
+      TabOrder = 1
+      OnClick = On_Find
+    end
+    object btnMerge: TButton
+      Left = 388
+      Top = 10
+      Width = 180
+      Height = 38
+      Caption = '③ 合并重复'
+      Default = True
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 2
+      OnClick = On_Merge
+    end
+    object lblHint: TLabel
+      Left = 588
+      Top = 18
+      Width = 400
+      Height = 22
+      Anchors = [akTop, akRight]
+      AutoSize = False
+      Caption = '被合并的行不删，只改指向主记录。'
+      Font.Color = clGray
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+  end
+  object sbStatus: TStatusBar
+    Left = 0
+    Top = 692
+    Width = 1020
+    Height = 28
+    Align = alBottom
+    Panels = <>
+    SimplePanel = True
+  end
+  object pnlCard: TPanel
+    Left = 660
+    Top = 184
+    Width = 360
+    Height = 508
+    Align = alRight
+    BevelOuter = bvNone
+    BorderSpacing.Around = 8
+    Color = 15328744
+    ParentBackground = False
+    TabOrder = 2
+    object lblVerdict: TLabel
+      Left = 18
+      Top = 18
+      Width = 324
+      Height = 66
+      Align = alTop
+      Alignment = taLeftJustify
+      AutoSize = False
+      Caption = '等待操作'
+      Font.Color = 4210688
+      Font.Height = -24
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      Layout = tlCenter
+      ParentFont = False
+      WordWrap = True
+    end
+    object lblSub: TLabel
+      Left = 18
+      Top = 96
+      Width = 324
+      Height = 72
+      Align = alTop
+      Alignment = taLeftJustify
+      AutoSize = False
+      Caption = '点「① 载入示例客户」，再点「② 找出重复」。'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      WordWrap = True
+    end
+    object mmoGroups: TMemo
+      Left = 18
+      Top = 178
+      Width = 324
+      Height = 312
+      Align = alClient
+      BorderStyle = bsNone
+      Font.Color = 4210752
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssVertical
+      TabOrder = 0
+    end
+  end
+  object sgRows: TStringGrid
+    Left = 8
+    Top = 192
+    Width = 644
+    Height = 492
+    Align = alClient
+    BorderSpacing.Around = 8
+    ColCount = 5
+    ColWidths = (
+      52
+      200
+      132
+      96
+      88)
+    DefaultRowHeight = 24
+    FixedCols = 0
+    RowCount = 2
+    Font.Height = -16
+    Font.Name = 'Microsoft YaHei UI'
+    Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goColSizing, goRangeSelect, goRowSelect]
+    ParentFont = False
+    TabOrder = 3
+  end
+  object pnlEmpty: TPanel
+    Left = 8
+    Top = 192
+    Width = 644
+    Height = 492
+    Align = alClient
+    BevelOuter = bvNone
+    BorderSpacing.Around = 8
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 4
+    object lblEmpty: TLabel
+      Left = 0
+      Top = 0
+      Width = 644
+      Height = 492
+      Align = alClient
+      Alignment = taCenter
+      AutoSize = False
+      Caption = '还没有客户，点「① 载入示例客户」'
+      Font.Color = 8421504
+      Font.Height = -21
+      Font.Name = 'Microsoft YaHei UI'
+      Layout = tlCenter
+      ParentFont = False
+      WordWrap = True
+    end
+  end
+end

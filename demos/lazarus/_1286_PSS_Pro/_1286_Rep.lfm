@@ -1,0 +1,198 @@
+object Rep_Form: TRep_Form
+  Left = 0
+  Top = 0
+  Caption = '报表'
+  ClientHeight = 720
+  ClientWidth = 1200
+  Color = clWhite
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnShow = FormShow
+  object pnlTop: TPanel
+    Left = 0
+    Top = 0
+    Width = 1200
+    Height = 64
+    Align = alTop
+    BevelOuter = bvNone
+    Color = 15921906
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 18
+      Top = 14
+      Width = 80
+      Height = 30
+      Caption = '报表'
+      Font.Color = 3815994
+      Font.Height = -22
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblFrom: TLabel
+      Left = 150
+      Top = 18
+      Width = 80
+      Height = 21
+      Caption = '日期从'
+    end
+    object lblTo: TLabel
+      Left = 386
+      Top = 18
+      Width = 32
+      Height = 21
+      Caption = '到'
+    end
+    object edFrom: TEdit
+      Left = 234
+      Top = 14
+      Width = 140
+      Height = 29
+      TabOrder = 0
+    end
+    object edTo: TEdit
+      Left = 424
+      Top = 14
+      Width = 140
+      Height = 29
+      TabOrder = 1
+    end
+    object btnRun: TButton
+      Left = 588
+      Top = 14
+      Width = 108
+      Height = 32
+      Caption = '重新计算'
+      TabOrder = 2
+      OnClick = btnRunClick
+    end
+    object btnExport: TButton
+      Left = 968
+      Top = 14
+      Width = 108
+      Height = 32
+      Anchors = [akTop, akRight]
+      Caption = '导出 CSV'
+      TabOrder = 3
+      OnClick = btnExportClick
+    end
+    object btnClose: TButton
+      Left = 1084
+      Top = 14
+      Width = 100
+      Height = 32
+      Anchors = [akTop, akRight]
+      Caption = '关闭'
+      TabOrder = 4
+      OnClick = btnCloseClick
+    end
+  end
+  object lblStatus: TLabel
+    Left = 0
+    Top = 676
+    Width = 1200
+    Height = 44
+    Align = alBottom
+    Caption = '状态'
+    Font.Color = 6316128
+    Font.Height = -16
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = []
+    ParentFont = False
+    Layout = tlCenter
+    AutoSize = False
+    WordWrap = True
+  end
+  object pc: TPageControl
+    Left = 0
+    Top = 64
+    Width = 1200
+    Height = 612
+    ActivePage = tabStock
+    Align = alClient
+    TabOrder = 2
+    OnChange = pcChange
+    object tabStock: TTabSheet
+      Caption = '库存余额'
+      object sgStock: TStringGrid
+        Left = 0
+        Top = 0
+        Width = 1192
+        Height = 578
+        Align = alClient
+        ColCount = 7
+        DefaultRowHeight = 28
+        FixedCols = 0
+        RowCount = 2
+        Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect, goColSizing, goRowSelect]
+        TabOrder = 0
+        ColWidths = (
+          170
+          120
+          320
+          150
+          100
+          120
+          150)
+      end
+    end
+    object tabLedger: TTabSheet
+      Caption = '出入库台账'
+      object sgLedger: TStringGrid
+        Left = 0
+        Top = 0
+        Width = 1192
+        Height = 578
+        Align = alClient
+        ColCount = 10
+        DefaultRowHeight = 28
+        FixedCols = 0
+        RowCount = 2
+        Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect, goColSizing, goRowSelect]
+        TabOrder = 0
+        ColWidths = (
+          110
+          140
+          80
+          280
+          130
+          90
+          90
+          110
+          120
+          160)
+      end
+    end
+    object tabSales: TTabSheet
+      Caption = '销售汇总'
+      object sgSales: TStringGrid
+        Left = 0
+        Top = 0
+        Width = 1192
+        Height = 578
+        Align = alClient
+        ColCount = 7
+        DefaultRowHeight = 28
+        FixedCols = 0
+        RowCount = 2
+        Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect, goColSizing, goRowSelect]
+        TabOrder = 0
+        ColWidths = (
+          120
+          320
+          120
+          130
+          130
+          130
+          100)
+      end
+    end
+  end
+end

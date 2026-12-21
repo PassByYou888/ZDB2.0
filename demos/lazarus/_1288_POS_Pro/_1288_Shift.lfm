@@ -1,0 +1,181 @@
+object Shift_Form: TShift_Form
+  Left = 0
+  Top = 0
+  Caption = '交班对账'
+  ClientHeight = 739
+  ClientWidth = 1322
+  Color = clWhite
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnShow = FormShow
+  object pnlTop: TPanel
+    Left = 0
+    Top = 0
+    Width = 1322
+    Height = 72
+    Align = alTop
+    BevelOuter = bvNone
+    Color = 15921906
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 20
+      Top = 18
+      Width = 112
+      Height = 27
+      Caption = '交班对账'
+      Font.Color = 3815994
+      Font.Height = -19
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblFloatCap: TLabel
+      Left = 168
+      Top = 25
+      Width = 56
+      Height = 19
+      Caption = '备用金'
+    end
+    object lblCashCap: TLabel
+      Left = 403
+      Top = 25
+      Width = 45
+      Height = 19
+      Caption = '点钞'
+    end
+    object edFloat: TEdit
+      Left = 231
+      Top = 20
+      Width = 90
+      Height = 29
+      TabOrder = 0
+      Text = '0'
+    end
+    object btnOpen: TButton
+      Left = 327
+      Top = 19
+      Width = 63
+      Height = 31
+      Caption = '开班'
+      TabOrder = 1
+      OnClick = btnOpenClick
+    end
+    object edCash: TEdit
+      Left = 452
+      Top = 20
+      Width = 101
+      Height = 29
+      TabOrder = 2
+      Text = '0'
+    end
+    object btnClose: TButton
+      Left = 560
+      Top = 19
+      Width = 134
+      Height = 31
+      Caption = '交班并核对'
+      TabOrder = 3
+      OnClick = btnCloseClick
+    end
+    object btnRefresh: TButton
+      Left = 896
+      Top = 19
+      Width = 123
+      Height = 34
+      Anchors = [akTop, akRight]
+      Caption = '刷新'
+      TabOrder = 4
+      OnClick = btnRefreshClick
+    end
+    object btnCloseForm: TButton
+      Left = 1030
+      Top = 19
+      Width = 112
+      Height = 34
+      Anchors = [akTop, akRight]
+      Caption = '关闭'
+      TabOrder = 5
+      OnClick = btnCloseFormClick
+    end
+  end
+  object pnlRight: TPanel
+    Left = 874
+    Top = 72
+    Width = 448
+    Height = 667
+    Align = alRight
+    BevelOuter = bvNone
+    Color = 16448250
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 1
+    object lblMemoCap: TLabel
+      Left = 18
+      Top = 11
+      Width = 134
+      Height = 20
+      Caption = '对账明细'
+      Font.Color = 3815994
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object memo: TMemo
+      Left = 18
+      Top = 40
+      Width = 412
+      Height = 605
+      Font.Color = clWindowText
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssVertical
+      TabOrder = 0
+    end
+  end
+  object pnlGrid: TPanel
+    Left = 0
+    Top = 72
+    Width = 874
+    Height = 668
+    Align = alClient
+    BevelOuter = bvNone
+    TabOrder = 2
+    object sg: TStringGrid
+      Left = 0
+      Top = 0
+      Width = 874
+      Height = 668
+      Align = alClient
+      ColCount = 11
+      DefaultRowHeight = 27
+      FixedCols = 0
+      RowCount = 2
+      Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect, goColSizing, goRowSelect]
+      TabOrder = 0
+      OnSelectCell = sgSelectCell
+      ColWidths = (
+        100
+        90
+        70
+        60
+        60
+        70
+        50
+        70
+        60
+        70
+        60)
+    end
+  end
+end

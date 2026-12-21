@@ -1,0 +1,241 @@
+object OrderForm: TOrderForm
+  Left = 0
+  Top = 0
+  Caption = '订单台：单头与明细怎么一起用'
+  ClientHeight = 740
+  ClientWidth = 1280
+  Color = clBtnFace
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Constraints.MinHeight = 700
+  Constraints.MinWidth = 1024
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnResize = FormResize
+  object pnlTop: TPanel
+    Left = 0
+    Top = 0
+    Width = 1280
+    Height = 118
+    Align = alTop
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 16
+      Top = 10
+      Width = 600
+      Height = 34
+      Caption = '两张表，一条命：单头与明细怎么一起用'
+      Font.Color = clWindowText
+      Font.Height = -26
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      AutoSize = False
+      WordWrap = True
+    end
+    object lblPain: TLabel
+      Left = 16
+      Top = 48
+      Width = 1220
+      Height = 24
+      Anchors = [akLeft, akTop, akRight]
+      Caption = '订单页做得出来不难；难的是三个人同时看单、一个人正在改单的时候，谁被挡住、挡住时说什么。'
+      Font.Color = 6579300
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      AutoSize = False
+      WordWrap = True
+    end
+    object lblRule: TLabel
+      Left = 16
+      Top = 82
+      Width = 1220
+      Height = 22
+      Anchors = [akLeft, akTop, akRight]
+      Caption = '这一页把三件事摆出来：共享读的成本、写句柄的独占、明细整批的提交与回滚。'
+      Font.Color = 8421504
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      AutoSize = False
+      WordWrap = True
+    end
+  end
+  object pnlButtons: TPanel
+    Left = 0
+    Top = 118
+    Width = 1280
+    Height = 58
+    Align = alTop
+    BevelOuter = bvNone
+    TabOrder = 1
+    object btnBuild: TButton
+      Left = 12
+      Top = 10
+      Width = 208
+      Height = 36
+      Caption = '① 建两表、造三单'
+      Font.Color = clWindowText
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 0
+      OnClick = On_Build
+    end
+    object btnShare: TButton
+      Left = 228
+      Top = 10
+      Width = 178
+      Height = 36
+      Caption = '② 共享浏览'
+      Font.Color = clWindowText
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 1
+      OnClick = On_Share
+    end
+    object btnWrite: TButton
+      Left = 414
+      Top = 10
+      Width = 196
+      Height = 36
+      Caption = '③ 独占写与改名'
+      Font.Color = clWindowText
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 2
+      OnClick = On_Write
+    end
+    object btnTrans: TButton
+      Left = 618
+      Top = 10
+      Width = 196
+      Height = 36
+      Caption = '④ 明细事务回滚'
+      Font.Color = clWindowText
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 3
+      OnClick = On_Trans
+    end
+    object btnTotal: TButton
+      Left = 822
+      Top = 10
+      Width = 196
+      Height = 36
+      Caption = '⑤ 合计回填'
+      Font.Color = clWindowText
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 4
+      OnClick = On_Total
+    end
+  end
+  object pnlCard: TPanel
+    Left = 940
+    Top = 176
+    Width = 340
+    Height = 536
+    Align = alRight
+    BevelOuter = bvNone
+    Color = 15333352
+    ParentBackground = False
+    TabOrder = 2
+    object lblVerdict: TLabel
+      Left = 20
+      Top = 18
+      Width = 300
+      Height = 62
+      Caption = '三张单：先看它们怎么被读'
+      Font.Color = 4226880
+      Font.Height = -21
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      AutoSize = False
+      WordWrap = True
+    end
+    object lblSub: TLabel
+      Left = 20
+      Top = 86
+      Width = 300
+      Height = 56
+      Caption = '点「② 共享浏览」先看成本。'
+      Font.Color = clGrayText
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      AutoSize = False
+      WordWrap = True
+    end
+    object mmoDetail: TMemo
+      Left = 16
+      Top = 150
+      Width = 288
+      Height = 366
+      BorderStyle = bsNone
+      Color = 15333352
+      Font.Color = clWindowText
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      Lines.Strings = (
+        '')
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssVertical
+      WordWrap = True
+      TabOrder = 0
+    end
+  end
+  object sgCells: TStringGrid
+    Left = 0
+    Top = 176
+    Width = 940
+    Height = 536
+    Align = alClient
+    ColCount = 6
+    ColWidths = (
+      110
+      200
+      150
+      110
+      80
+      270)
+    DefaultRowHeight = 26
+    FixedCols = 0
+    RowCount = 2
+    FixedRows = 1
+    Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect]
+    TabOrder = 3
+    OnSelectCell = Grid_Select
+  end
+  object sbStatus: TStatusBar
+    Left = 0
+    Top = 712
+    Width = 1280
+    Height = 28
+    Align = alBottom
+    Panels = <>
+    SimplePanel = True
+  end
+end

@@ -1,0 +1,49 @@
+# ===========================================================================
+# ZDB2.0 demo build script (Pascal Make / pmmake)
+#
+#   pmmake demos\pmmake.pms
+#   pmmake demos\pmmake.pms --build --mode=Release
+#   pmmake --build-tree=demos\lazarus --jobs=8 --mode=Release
+#
+# Discovers every Delphi demo (.dpr) under delphi\ and every Lazarus demo
+# (.lpr) under lazarus\, writes .dproj / .lpi beside each main source and can
+# build them. All paths are relative to this folder; pmmake rewrites them
+# relative to every generated project file, so the repository stays relocatable.
+#
+# The library lives in ..\src (ZDB2 / Z.ZDB / ZDB2 DataSet / Server / Tier)
+# and ..\dep (shared Z.* base closure). Shared demo helper units live in
+# delphi\common and lazarus\Common. Executables go to delphi\Binary and
+# lazarus\Binary, intermediate files to Temp\dcu\${project} (git-ignored).
+# ===========================================================================
+
+defaults begin
+  optimize    = 2;
+  debuginfo   = on;
+  modes       = Debug, Release;
+  defaultmode = Release;
+  platforms   = win64;
+  scan        = off;
+end
+
+discover 'delphi' begin
+  depth     = 2;
+  kinds     = dproj;
+  missing   = generate;
+  existing  = replace;
+  kind      = auto;
+  emitpaths = on;
+  unitpath  = '.', 'delphi\common', '..\src', '..\dep';
+  output    = 'delphi\Binary';
+  intdir    = '..\Temp\dcu\${project}';
+end
+
+discover 'lazarus' begin
+  depth     = 2;
+  kinds     = lpi;
+  missing   = generate;
+  existing  = replace;
+  kind      = lcl;
+  unitpath  = '.', 'lazarus\Common', '..\src', '..\dep';
+  output    = 'lazarus\Binary';
+  intdir    = '..\Temp\dcu\${project}';
+end

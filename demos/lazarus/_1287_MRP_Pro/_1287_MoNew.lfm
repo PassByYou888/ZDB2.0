@@ -1,0 +1,365 @@
+object MoNew_Form: TMoNew_Form
+  Left = 0
+  Top = 0
+  Caption = '生产订单录入台'
+  ClientHeight = 770
+  ClientWidth = 1188
+  Color = clWhite
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = '微软雅黑'
+  Font.Style = []
+  Position = poScreenCenter
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnShow = FormShow
+  object pnlTop: TPanel
+    Left = 0
+    Top = 0
+    Width = 1188
+    Height = 78
+    Align = alTop
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 18
+      Top = 9
+      Width = 220
+      Height = 31
+      Caption = '生产订单录入台'
+      Font.Color = 3815994
+      Font.Height = -24
+      Font.Name = '微软雅黑'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblHint: TLabel
+      WordWrap = True
+      Left = 18
+      Top = 44
+      Width = 1144
+      Height = 29
+      AutoSize = False
+      Caption = '用途：选成品与数量 → 查看用料与工时预览 → “建立订单”生成草稿 → 右侧选中草稿点“下达”。'
+      Font.Color = 8421504
+      Font.Height = -16
+      Font.Name = '微软雅黑'
+      Font.Style = []
+      ParentFont = False
+    end
+  end
+  object pnlForm: TPanel
+    Left = 0
+    Top = 70
+    Width = 1188
+    Height = 114
+    Align = alTop
+    BevelOuter = bvNone
+    Color = 16448250
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 1
+    object lblMat: TLabel
+      Left = 13
+      Top = 3
+      Width = 44
+      Height = 29
+      Caption = '成品'
+      Font.Color = 6316128
+      Font.Height = -16
+      Font.Name = '微软雅黑'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblQty: TLabel
+      Left = 301
+      Top = 3
+      Width = 44
+      Height = 29
+      Caption = '数量'
+      Font.Color = 6316128
+      Font.Height = -16
+      Font.Name = '微软雅黑'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblDay: TLabel
+      Left = 403
+      Top = 3
+      Width = 66
+      Height = 29
+      Caption = '开工日'
+      Font.Color = 6316128
+      Font.Height = -16
+      Font.Name = '微软雅黑'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblDue: TLabel
+      Left = 526
+      Top = 3
+      Width = 44
+      Height = 29
+      Caption = '交期'
+      Font.Color = 6316128
+      Font.Height = -16
+      Font.Name = '微软雅黑'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblMemo: TLabel
+      Left = 649
+      Top = 3
+      Width = 44
+      Height = 29
+      Caption = '备注'
+      Font.Color = 6316128
+      Font.Height = -16
+      Font.Name = '微软雅黑'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblCostCap: TLabel
+      WordWrap = True
+      Left = 13
+      Top = 70
+      Width = 1100
+      Height = 29
+      AutoSize = False
+      Caption = '预计成本：—'
+      Font.Color = 2050766
+      Font.Height = -17
+      Font.Name = '微软雅黑'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object cbMat: TComboBox
+      Left = 13
+      Top = 26
+      Width = 275
+      Height = 28
+      Style = csDropDownList
+      TabOrder = 0
+      OnChange = cbMatChange
+    end
+    object edQty: TEdit
+      Left = 301
+      Top = 26
+      Width = 88
+      Height = 28
+      TabOrder = 1
+      Text = '1'
+      OnChange = edQtyChange
+    end
+    object edDay: TEdit
+      Left = 403
+      Top = 26
+      Width = 110
+      Height = 28
+      TabOrder = 2
+    end
+    object edDue: TEdit
+      Left = 526
+      Top = 26
+      Width = 110
+      Height = 28
+      TabOrder = 3
+    end
+    object edMemo: TEdit
+      Left = 649
+      Top = 26
+      Width = 297
+      Height = 28
+      TabOrder = 4
+    end
+    object btnCreate: TButton
+      Left = 1034
+      Top = 22
+      Width = 136
+      Height = 37
+      Caption = '建立订单'
+      Font.Color = 3815994
+      Font.Height = -17
+      Font.Name = '微软雅黑'
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 5
+      OnClick = btnCreateClick
+    end
+  end
+  object pnlFoot: TPanel
+    Left = 0
+    Top = 737
+    Width = 1188
+    Height = 41
+    Align = alBottom
+    BevelOuter = bvNone
+    Color = 16448250
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 2
+    object lblStatus: TLabel
+      WordWrap = True
+      Left = 0
+      Top = 0
+      Width = 1188
+      Height = 33
+      Align = alClient
+      BorderSpacing.Left = 12
+      BorderSpacing.Top = 5
+      BorderSpacing.Right = 12
+      BorderSpacing.Bottom = 5
+      AutoSize = False
+      Caption = '就绪'
+      Font.Color = 6316128
+      Font.Height = -16
+      Font.Name = '微软雅黑'
+      Font.Style = []
+      ParentFont = False
+      Layout = tlCenter
+    end
+  end
+  object pnlList: TPanel
+    Left = 748
+    Top = 185
+    Width = 440
+    Height = 552
+    Align = alRight
+    BevelOuter = bvNone
+    BorderWidth = 12
+    TabOrder = 3
+    object lblListCap: TLabel
+      Left = 13
+      Top = 13
+      Width = 414
+      Height = 29
+      Align = alTop
+      Caption = '待下达草稿'
+      Font.Color = 3815994
+      Font.Height = -17
+      Font.Name = '微软雅黑'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Layout = tlCenter
+    end
+    object btnRelease: TButton
+      Left = 13
+      Top = 497
+      Width = 414
+      Height = 42
+      Align = alBottom
+      BorderSpacing.Left = 12
+      BorderSpacing.Top = 8
+      BorderSpacing.Right = 12
+      BorderSpacing.Bottom = 12
+      Caption = '下达选中的草稿'
+      Font.Height = -17
+      Font.Name = '微软雅黑'
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 0
+      OnClick = btnReleaseClick
+    end
+    object sgDraft: TStringGrid
+      Left = 13
+      Top = 40
+      Width = 414
+      Height = 458
+      Align = alClient
+      ColCount = 4
+      DefaultRowHeight = 33
+      FixedCols = 0
+      RowCount = 2
+      Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect, goColSizing, goRowSelect]
+      TabOrder = 1
+      OnSelectCell = sgDraftSelectCell
+      ColWidths = (
+          119
+          106
+          48
+          48)
+    end
+  end
+  object pnlPreview: TPanel
+    Left = 0
+    Top = 185
+    Width = 748
+    Height = 552
+    Align = alClient
+    BevelOuter = bvNone
+    BorderWidth = 12
+    TabOrder = 4
+    object lblCompCap: TLabel
+      Left = 13
+      Top = 13
+      Width = 722
+      Height = 29
+      Align = alTop
+      Caption = '用料预览（按当前数量，库存只算原料仓）'
+      Font.Color = 3815994
+      Font.Height = -17
+      Font.Name = '微软雅黑'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Layout = tlCenter
+    end
+    object lblOpsCap: TLabel
+      Left = 13
+      Top = 231
+      Width = 722
+      Height = 29
+      Align = alTop
+      Caption = '工序预览（计划工时 = 准备 + 单件 × 数量）'
+      Font.Color = 3815994
+      Font.Height = -17
+      Font.Name = '微软雅黑'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Layout = tlCenter
+    end
+    object sgComp: TStringGrid
+      Left = 13
+      Top = 37
+      Width = 722
+      Height = 194
+      Align = alTop
+      ColCount = 7
+      DefaultRowHeight = 33
+      FixedCols = 0
+      RowCount = 2
+      Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect, goColSizing, goRowSelect]
+      TabOrder = 0
+      ColWidths = (
+        99
+        165
+        77
+        66
+        88
+        88
+        88)
+    end
+    object sgOps: TStringGrid
+      Left = 13
+      Top = 255
+      Width = 722
+      Height = 284
+      Align = alClient
+      ColCount = 6
+      DefaultRowHeight = 33
+      FixedCols = 0
+      RowCount = 2
+      Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect, goColSizing, goRowSelect]
+      TabOrder = 1
+      ColWidths = (
+        77
+        176
+        110
+        121
+        99
+        99)
+    end
+  end
+end

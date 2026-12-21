@@ -1,0 +1,326 @@
+object Bom_Form: TBom_Form
+  Left = 0
+  Top = 0
+  Caption = 'BOM 维护'
+  ClientHeight = 770
+  ClientWidth = 1254
+  Color = clWhite
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = '微软雅黑'
+  Font.Style = []
+  Position = poScreenCenter
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnShow = FormShow
+  object pnlTop: TPanel
+    Left = 0
+    Top = 0
+    Width = 1254
+    Height = 78
+    Align = alTop
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 18
+      Top = 9
+      Width = 132
+      Height = 31
+      Caption = 'BOM 维护'
+      Font.Color = 3815994
+      Font.Height = -24
+      Font.Name = '微软雅黑'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblHint: TLabel
+      WordWrap = True
+      Left = 18
+      Top = 44
+      Width = 1210
+      Height = 29
+      AutoSize = False
+      Caption = '用途：维护母件的用料清单（配方）。左栏点选一条 BOM，右下表格直接改组件与用量；“保存 BOM”整体写入。'
+      Font.Color = 8421504
+      Font.Height = -16
+      Font.Name = '微软雅黑'
+      Font.Style = []
+      ParentFont = False
+    end
+  end
+  object pnlHead: TPanel
+    Left = 0
+    Top = 70
+    Width = 1254
+    Height = 94
+    Align = alTop
+    BevelOuter = bvNone
+    Color = 16448250
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 1
+    object lblMat: TLabel
+      Left = 13
+      Top = 3
+      Width = 66
+      Height = 29
+      Caption = '母件'
+      Font.Color = 6316128
+      Font.Height = -16
+      Font.Name = '微软雅黑'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblVer: TLabel
+      Left = 301
+      Top = 3
+      Width = 44
+      Height = 29
+      Caption = '版本'
+      Font.Color = 6316128
+      Font.Height = -16
+      Font.Name = '微软雅黑'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblQty: TLabel
+      Left = 378
+      Top = 3
+      Width = 77
+      Height = 29
+      Caption = '基准数量'
+      Font.Color = 6316128
+      Font.Height = -16
+      Font.Name = '微软雅黑'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblMemo: TLabel
+      Left = 493
+      Top = 3
+      Width = 44
+      Height = 29
+      Caption = '备注'
+      Font.Color = 6316128
+      Font.Height = -16
+      Font.Name = '微软雅黑'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblNote: TLabel
+      Left = 13
+      Top = 64
+      Width = 682
+      Height = 29
+      Caption = '提示：组件编码必须是物料档案里已有的编码；损耗填百分数，填 3 即 3%。'
+      Font.Color = 8421504
+      Font.Height = -16
+      Font.Name = '微软雅黑'
+      Font.Style = []
+      ParentFont = False
+    end
+    object cbMat: TComboBox
+      Left = 13
+      Top = 26
+      Width = 275
+      Height = 28
+      Style = csDropDownList
+      TabOrder = 0
+    end
+    object edVer: TEdit
+      Left = 301
+      Top = 26
+      Width = 62
+      Height = 28
+      TabOrder = 1
+    end
+    object edQty: TEdit
+      Left = 378
+      Top = 26
+      Width = 99
+      Height = 28
+      TabOrder = 2
+    end
+    object edMemo: TEdit
+      Left = 493
+      Top = 26
+      Width = 308
+      Height = 28
+      TabOrder = 3
+    end
+    object chkEnabled: TCheckBox
+      Left = 816
+      Top = 31
+      Width = 57
+      Height = 22
+      Caption = '启用'
+      TabOrder = 4
+    end
+    object btnNew: TButton
+      Left = 880
+      Top = 24
+      Width = 110
+      Height = 35
+      Caption = '新建 BOM'
+      Font.Color = 3815994
+      Font.Height = -16
+      Font.Name = '微软雅黑'
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 5
+      OnClick = btnNewClick
+    end
+    object btnSave: TButton
+      Left = 999
+      Top = 24
+      Width = 110
+      Height = 35
+      Caption = '保存 BOM'
+      Font.Color = 3815994
+      Font.Height = -16
+      Font.Name = '微软雅黑'
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 6
+      OnClick = btnSaveClick
+    end
+    object btnCalc: TButton
+      Left = 1118
+      Top = 24
+      Width = 114
+      Height = 35
+      Caption = '成本预览'
+      Font.Color = 6316128
+      Font.Height = -16
+      Font.Name = '微软雅黑'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 7
+      OnClick = btnCalcClick
+    end
+  end
+  object pnlFoot: TPanel
+    Left = 0
+    Top = 737
+    Width = 1254
+    Height = 41
+    Align = alBottom
+    BevelOuter = bvNone
+    Color = 16448250
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 2
+    object lblStatus: TLabel
+      WordWrap = True
+      Left = 0
+      Top = 0
+      Width = 1254
+      Height = 33
+      Align = alClient
+      BorderSpacing.Left = 12
+      BorderSpacing.Top = 5
+      BorderSpacing.Right = 12
+      BorderSpacing.Bottom = 5
+      AutoSize = False
+      Caption = '就绪'
+      Font.Color = 6316128
+      Font.Height = -16
+      Font.Name = '微软雅黑'
+      Font.Style = []
+      ParentFont = False
+      Layout = tlCenter
+    end
+  end
+  object pnlLeft: TPanel
+    Left = 0
+    Top = 163
+    Width = 396
+    Height = 574
+    Align = alLeft
+    BevelOuter = bvNone
+    BorderWidth = 12
+    TabOrder = 3
+    object lblListCap: TLabel
+      Left = 13
+      Top = 13
+      Width = 370
+      Height = 29
+      Align = alTop
+      Caption = '已有 BOM'
+      Font.Color = 3815994
+      Font.Height = -17
+      Font.Name = '微软雅黑'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Layout = tlCenter
+    end
+    object sgList: TStringGrid
+      Left = 13
+      Top = 37
+      Width = 370
+      Height = 524
+      Align = alClient
+      ColCount = 5
+      DefaultRowHeight = 33
+      FixedCols = 0
+      RowCount = 2
+      Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect, goColSizing, goRowSelect]
+      TabOrder = 0
+      OnSelectCell = sgListSelectCell
+      ColWidths = (
+        165
+        48
+        73
+        55
+        51)
+    end
+  end
+  object pnlLines: TPanel
+    Left = 396
+    Top = 163
+    Width = 858
+    Height = 574
+    Align = alClient
+    BevelOuter = bvNone
+    BorderWidth = 12
+    TabOrder = 4
+    object lblLinesCap: TLabel
+      Left = 13
+      Top = 13
+      Width = 832
+      Height = 29
+      Align = alTop
+      Caption = '组件明细（可直接编辑）'
+      Font.Color = 3815994
+      Font.Height = -17
+      Font.Name = '微软雅黑'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Layout = tlCenter
+    end
+    object sgLines: TStringGrid
+      Left = 13
+      Top = 37
+      Width = 832
+      Height = 524
+      Align = alClient
+      ColCount = 6
+      DefaultRowHeight = 33
+      FixedCols = 0
+      RowCount = 13
+      Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect, goColSizing, goEditing]
+      TabOrder = 0
+      OnSetEditText = sgLinesSetEditText
+      ColWidths = (
+        40
+        143
+        220
+        99
+        88
+        99)
+    end
+  end
+end
