@@ -1,5 +1,7 @@
 # ZDB2.0 — Object Pascal relational database and block-storage suite
 
+> **Development philosophy: human-centered, AI-assisted.** All of Lao Zhang's projects follow this principle: without AI, people can still competently take over and continue the existing development. For example, you can take a repository's code and carry on development completely independently of AI, relying on the source code, documentation and standard engineering workflows; AI is a force that accelerates development, not a barrier to taking over a project.
+
 **ZDB2.0 is the open-source repository of the modern ZDB2 database family: pure Object Pascal (Delphi / Free Pascal / Lazarus), covering the block-storage engine, object and hierarchical storage, thread storage engines, the DataSet + SQL + scripting layer, transactions / backup / compaction, the service layer (Server, Auth, Catalog, Tier), the command-line tool, the Delphi / Lazarus component package and 46 demo projects.** Mother-tree `Z.*` unit names are kept; license GPL-3.0-or-later.
 
 > This repository is a **full rebuild** of the 2021 ZDB2.0 prototype into the 2026 CoreLibrary ZDB2 family; the old history is not carried over.
@@ -336,10 +338,12 @@ Classified by source files:
 
 ## Hypothetical AI Regeneration Cost Estimate
 
-> Note: This repository was not necessarily written entirely by AI; much of the code may be human-written. The figures below are only a hypothetical budget for regenerating the entire codebase with AI from scratch, not actual expenses. Based on December 2026 API list prices (1 USD ≈ 7.1 CNY), assuming daytime work (no DeepSeek off-peak discount) and an average of 1.5 failed attempts (1 success + 1.5 failed retries = 2.5 attempts in total), with 5x source tokens for input and 2x for output per attempt, excluding caching and Batch discounts.
+> Note: This repository was not necessarily written entirely by AI; much of the code may be human-written. The figures below are only a hypothetical budget for regenerating the entire codebase with AI from scratch, not actual expenses. Based on December 2026 API list prices (1 USD ≈ 7.1 CNY), assuming daytime work (no DeepSeek off-peak discount) and, based on statistical estimates, an average of 3 or more failed attempts per project; here we conservatively assume 3 failures (1 success + 3 failed retries = 4 attempts in total), with 5x source tokens for input and 2x for output per attempt, excluding caching and Batch discounts.
+>
+> No project is conjured out of thin air: every project is built through repeated failures, setbacks, and retries, which is the normal way an AI agent develops software. Before agents and the AI era became mainstream, the author also frequently overturned his own designs and architectures; each overturn was a step forward, and each overturn meant starting over from scratch. Traces of this evolution can be seen in projects such as ZServer4D and in the path from ZNet to ZNetV2.
 
 - Source size: about 3,511,327 tokens (estimated at 3.34 characters/token)
-- Estimated token consumption: about 43,891,588 input tokens, about 17,556,635 output tokens
-- DeepSeek (deepseek-v4-pro daytime): about ¥869 ($122)
-- Claude (Claude Sonnet 5.5/5.6): about ¥1,870 ($263)
-- GPT (GPT-6.2 Sol): about ¥1,870 ($263)
+- Estimated token consumption: about 70,226,540 input tokens, about 28,090,616 output tokens
+- DeepSeek (deepseek-v4-pro daytime): about ¥1,390 ($196)
+- Claude (Claude Sonnet 5.5/5.6): about ¥2,992 ($421)
+- GPT (GPT-6.2 Sol): about ¥2,992 ($421)
