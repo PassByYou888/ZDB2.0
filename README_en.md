@@ -314,3 +314,20 @@ Captured from the `-shots` run of ZDB2 demo `_1288_POS_Pro` (lazarus build).
 ## Author
 
 老张 (PassByYou888) — `passbyyou888@outlook.com`. Upstream GitHub: `PassByYou888/ZDB2.0`; this rebuilt repository is hosted at GitHub `PassByYou888/ZDB2.0`.
+
+---
+
+## Technology Systems
+
+Classified by source files:
+
+- Object Data & Storage (S02)
+- Core Library (S01)
+
+## Code Statistics
+
+- Code lines (non-empty, non-comment): 295,901
+- Physical lines: 363,959
+- Code files: 350
+- Language breakdown: Pascal 295,357 (99.8%); ASM 415 (0.1%); Shell/Bat/PS 129 (0.0%)
+- Counting rules: code lines are non-empty, non-comment lines; binaries and form/project descriptor files are excluded.
