@@ -1,5 +1,8 @@
 # ZDB2.0 — Object Pascal 关系数据库与块存储引擎体系
 
+> **Z 系开源项目导航**：本项目属于 Z 系开源生态。项目入口 [zpascal.net/capability/zdb2-suite.html](https://zpascal.net/capability/zdb2-suite.html) · 能力与下载总览 [zpascal.net](https://zpascal.net/) · 桌面工作台 [Z-Studio](https://zpascal.net/zstudio.html) · 开源主页 [GitHub @PassByYou888](https://github.com/PassByYou888) · 问题反馈 [Issues](https://github.com/PassByYou888/ZDB2.0/issues)
+
+
 > **开发理念：以人类为中心，借助 AI 的力量。** 老张的所有项目都坚持这一原则：离开 AI 之后，人类仍然可以胜任并接手现有的开发。例如，你现在使用一个仓库的代码继续开发，可以完全脱离 AI，依靠源码、文档和常规工程流程独立完成；AI 只是加速开发的力量，不是接手项目的门槛。
 
 **ZDB2.0 是 Z 框架的现代 ZDB2 数据库体系开源仓库：纯 Object Pascal（Delphi / Free Pascal / Lazarus）实现，包含块存储引擎、对象/层级存储、线程存储引擎、DataSet + SQL + 脚本语言、事务 / 备份 / 压缩、服务层（Server + 认证 + Catalog + Tier）、命令行工具，以及 Delphi / Lazarus 双版本组件包与 46 个演示工程。** 保留母体 `Z.*` 原名，GPL-3.0-or-later。
